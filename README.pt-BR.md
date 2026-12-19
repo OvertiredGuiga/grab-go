@@ -6,7 +6,9 @@ Protótipo offline de coleta e revisão de observações de pedestres. O percurs
 
 ## Como testar
 
-Extraia o pacote e abra `index.html`. No emissor, abra o formulário. No receptor, abra a tela de coordenação. Prepare os arquivos nos dois aparelhos antes de desligar a rede. Para o teste óptico, desligue dados móveis, Wi-Fi e Bluetooth. Os códigos QR levam os dados do lote, não um link. Para leitura ao vivo, você precisa de um navegador compatível e permissão de câmera. Se o notebook bloquear a câmera ao abrir o arquivo, rode `python3 -m http.server 8765 --bind 127.0.0.1` nesta pasta e abra `http://127.0.0.1:8765` só nesse notebook.
+**[Abrir o Grab Go](https://overtiredguiga.github.io/grab-go/)** · [Downloads e QRs de teste](https://github.com/OvertiredGuiga/grab-go/releases/tag/v0.1.0)
+
+Abra a página HTTPS uma vez com internet em cada aparelho e aguarde **Pronto para uso offline neste navegador**. Depois, reabra sem internet no mesmo navegador. Se adicionar à tela de início, abra o atalho ainda com internet e aguarde a mesma confirmação ali. Não precisa de terminal, Python nem loja de aplicativos. O celular mostra os QRs; só o notebook receptor pede acesso à câmera. A demonstração fictícia sem câmera fica na tela da coordenação.
 
 No celular, use **Lote fictício de teste → Carregar exemplo no emissor → Iniciar sequência de QR**. No notebook, abra **Notebook da coordenação → Iniciar câmera**. O botão **Carregar demonstração fictícia** reproduz a sequência sem câmera física. A alternativa manual usa os lotes JSON individuais em `fixtures/`.
 

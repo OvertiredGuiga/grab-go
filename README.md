@@ -6,7 +6,9 @@ An offline prototype for collecting and reviewing pedestrian observations. The f
 
 ## Try it
 
-Extract the bundle and open `index.html`. On the sender, open the observation form. On the receiver, open the coordinator view. Prepare the files on both devices before disconnecting. For the optical demo, turn off mobile data, Wi-Fi and Bluetooth. The QR frames contain the batch, not a URL. A compatible browser and camera permission are needed for live scanning. If the laptop blocks the camera for `file://`, run `python3 -m http.server 8765 --bind 127.0.0.1` from this folder and open `http://127.0.0.1:8765` on that laptop only.
+**[Open Grab Go](https://overtiredguiga.github.io/grab-go/)** · [Downloadable files and sample QR codes](https://github.com/OvertiredGuiga/grab-go/releases/tag/v0.1.0)
+
+Open the HTTPS page once with internet on both devices. Wait for **Ready offline on this browser**. Then reopen without internet in the same browser. If you add the app to the home screen, open that shortcut while still online and wait for the same confirmation there. No terminal, Python or app-store installation is required. The phone shows the QR; only the receiving laptop needs camera permission. The camera-less synthetic demo is available in the coordinator view.
 
 On the phone, use **Synthetic test batch → Load sample on sender → Start QR sequence**. On the laptop, use **Coordinator laptop → Start camera**. The coordinator’s **Load synthetic demo** reproduces the sequence without a physical camera. The manual fallback uses the individual batch JSON files in `fixtures/`.
 
