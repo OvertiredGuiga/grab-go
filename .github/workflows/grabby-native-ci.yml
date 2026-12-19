@@ -125,6 +125,10 @@ jobs:
         with:
           name: Grabby-Go-Android-test
           path: CI-APK
+      - name: Install emulator host media libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libpulse0
       - name: Exercise the native camera offline
         env:
           INPUT: ${{ matrix.input }}
