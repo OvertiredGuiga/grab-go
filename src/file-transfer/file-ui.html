@@ -8,28 +8,32 @@
 <h1 id="file-heading"><span class="standalone-en">Transfer files by QR</span><span class="standalone-pt">Transfira arquivos por QR</span></h1>
 <p class="standalone-en">Send a PDF, photo, document or any other file up to 2 MiB. The QR sequence carries the file bytes, not a link. No upload, Wi-Fi, Bluetooth or cable is used for the transfer.</p>
 <p class="standalone-pt">Envie um PDF, foto, documento ou qualquer outro arquivo de até 2 MiB. A sequência de QR leva os próprios dados, não um link. A transferência não usa upload, Wi-Fi, Bluetooth nem cabo.</p>
-<p class="caveat standalone-en">Try a 10–20 KiB file first and keep the screen and camera steady. Large files can take many minutes. The displayed loop estimate is not a transfer-time guarantee. This is not encryption: another camera with a view of the screen can copy the QR sequence.</p>
-<p class="caveat standalone-pt">Teste primeiro com um arquivo de 10 a 20 KiB e mantenha a tela e a câmera firmes. Arquivos grandes podem demorar muitos minutos. A estimativa de uma repetição não garante o tempo de transferência. Não há criptografia: outra câmera com visão da tela pode copiar a sequência de QR.</p>
+<p class="caveat standalone-en">Start with the single-QR camera test and keep the screen and camera steady. Large files can take many minutes. The displayed loop estimate is not a transfer-time guarantee. This is not encryption: another camera with a view of the screen can copy the QR sequence.</p>
+<p class="caveat standalone-pt">Comece pelo teste de câmera com um QR único e mantenha a tela e a câmera firmes. Arquivos grandes podem demorar muitos minutos. A estimativa de uma repetição não garante o tempo de transferência. Não há criptografia: outra câmera com visão da tela pode copiar a sequência de QR.</p>
 </section>
 <div class="grabby-transfer">
 <section id="file-send-card" class="card" aria-label="Send a file / Enviar arquivo">
 <h2><span class="standalone-en">Send a file</span><span class="standalone-pt">Enviar arquivo</span></h2>
 <label><span class="standalone-en">Choose any file</span><span class="standalone-pt">Escolha qualquer arquivo</span><input type="file" id="file-source"></label>
+<label><span class="standalone-en">QR mode</span><span class="standalone-pt">Modo de QR</span><select id="file-send-mode"><option value="steady">Steady / Estável</option><option value="manual">Manual / Manual</option><option value="fast">Fast / Rápido</option></select></label>
+<p class="caveat"><span class="standalone-en">Steady shows less dense codes more slowly. Choose Manual to keep each QR still when using Lens or another external reader.</span><span class="standalone-pt">Estável exibe códigos menos densos e mais devagar. Escolha Manual para deixar cada QR parado ao usar o Lens ou outro leitor externo.</span></p>
 <p id="file-choice" class="status"></p>
 <div class="actions">
 <button type="button" class="accent" id="file-show" disabled><span class="standalone-en">Show QR</span><span class="standalone-pt">Mostrar QR</span></button>
 <button type="button" id="file-pause" disabled><span class="standalone-en">Pause</span><span class="standalone-pt">Pausar</span></button>
 <button type="button" id="file-resume" disabled><span class="standalone-en">Resume</span><span class="standalone-pt">Retomar</span></button>
 </div>
+<button type="button" id="file-test"><span class="standalone-en">Show camera test QR</span><span class="standalone-pt">Mostrar QR de teste</span></button>
 <p id="file-send-status" class="status" role="status"></p>
 <section id="file-qr-box" hidden>
 <canvas id="file-qr" role="img" aria-label="File data QR / QR com dados do arquivo"></canvas>
 <p id="file-frame" class="status"></p>
 <p id="file-loop-estimate" class="status"></p>
+<div class="actions"><button type="button" id="file-prev" disabled><span class="standalone-en">Previous QR</span><span class="standalone-pt">QR anterior</span></button><button type="button" id="file-next" disabled><span class="standalone-en">Next QR</span><span class="standalone-pt">Próximo QR</span></button></div>
 <details class="file-advanced">
 <summary><span class="standalone-en">Playback and missing frames</span><span class="standalone-pt">Reprodução e quadros faltantes</span></summary>
 <div class="grid">
-<label><span class="standalone-en">Playback interval</span><span class="standalone-pt">Intervalo entre quadros</span><select id="file-rate"><option value="700">700 ms</option><option value="420" selected>420 ms</option><option value="260">260 ms</option><option value="180">180 ms</option></select></label>
+<label><span class="standalone-en">Playback interval</span><span class="standalone-pt">Intervalo entre quadros</span><select id="file-rate"><option value="1200">1200 ms</option><option value="850" selected>850 ms</option><option value="700">700 ms</option><option value="420">420 ms</option><option value="260">260 ms</option><option value="180">180 ms</option></select></label>
 <label><span class="standalone-en">Jump to frame</span><span class="standalone-pt">Ir para o quadro</span><input type="number" id="file-jump" min="1" step="1"></label>
 </div>
 <button type="button" id="file-jump-go"><span class="standalone-en">Go to frame</span><span class="standalone-pt">Ir para o quadro</span></button>
@@ -51,7 +55,14 @@
 <button type="button" id="file-reset" disabled><span class="standalone-en">Reset receiver</span><span class="standalone-pt">Limpar receptor</span></button>
 </div>
 <video id="file-camera-preview" playsinline muted hidden aria-label="QR camera / Câmera QR"></video>
+<p id="file-camera-diagnostic" class="status" role="status" hidden></p>
 <canvas id="file-capture" hidden></canvas>
+<details class="file-advanced">
+<summary><span class="standalone-en">Paste from Google Lens or another QR reader</span><span class="standalone-pt">Colar do Google Lens ou de outro leitor de QR</span></summary>
+<p class="caveat"><span class="standalone-en">On the sender, use Manual. If your reader offers Copy text, copy the entire QR text and paste it here. Do not choose Search. Repeat for every QR. Third-party readers may use the internet; for private files use Grabby Go’s camera instead.</span><span class="standalone-pt">No aparelho emissor, escolha Manual. Se o leitor oferecer Copiar texto, copie o texto inteiro do QR e cole aqui. Não escolha Pesquisar. Repita a cada QR. Leitores externos podem usar a internet; para arquivos privados, use a câmera do Grabby Go.</span></p>
+<label><span class="standalone-en">Copied QR text</span><span class="standalone-pt">Texto copiado do QR</span><textarea id="file-paste" rows="3" maxlength="2048" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></label>
+<button type="button" id="file-paste-add"><span class="standalone-en">Add copied QR</span><span class="standalone-pt">Adicionar QR copiado</span></button>
+</details>
 <progress id="file-progress" max="1" value="0" aria-label="Frames received / Quadros recebidos"></progress>
 <p id="file-receive-status" class="status" role="status"></p>
 <p id="file-missing" class="status"></p>

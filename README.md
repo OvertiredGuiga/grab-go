@@ -2,7 +2,7 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
-Send a file from one device's screen to another device's camera using animated QR codes. Grabby Go transports the **file bytes**, not a link, and does not need to understand the file format. A PDF, image, ZIP, text or another type works within the **2 MiB** limit. Start with **10–20 KiB**: a large file can take a long time because every missing frame has to be read.
+Send a file from one device's screen to another device's camera using animated QR codes. Grabby Go transports the **file bytes**, not a link, and does not need to understand the file format. A PDF, image, ZIP, text or another type works within the **2 MiB** limit. Start with the built-in **camera test QR** and then a small file: a large file can take a long time because every missing frame has to be read.
 
 **[Open Grabby Go](https://overtiredguiga.github.io/grab-go/)** · [Releases and standalone HTML](https://github.com/OvertiredGuiga/grab-go/releases)
 
@@ -11,6 +11,14 @@ Send a file from one device's screen to another device's camera using animated Q
 1. Open the app once while online on both devices and wait for **Ready offline on this browser**. Reopen in that same browser or shortcut after going offline. If you install a shortcut, prepare that shortcut once while online too.
 2. On the sending device choose the file, then start the QR sequence. On the receiving device open Grabby Go, allow access to a compatible camera and point it at the screen. Grabby Go reads the QR codes; no separate reader is needed.
 3. Follow the receiver's progress. Repeat missing frames when needed. After the integrity check passes, click **Save file**. The bytes are saved unchanged. Unsafe filename characters may be cleaned; Grabby Go does not open the received file.
+
+### If the camera opens but reads nothing
+
+On the sender, click **Show camera test QR**. In Grabby Go on the receiver, click **Start camera**, center the whole code and its white border, and vary the distance a little until it is sharp. The test should offer a tiny text file to save. For real files, the default **Steady** mode displays fewer bytes per QR and leaves each one on-screen longer. **Manual** holds each QR until you tap **Next QR**; **Fast** trades readability for speed.
+
+### Google Lens or another external reader
+
+Use **Manual** for a small file. If the reader offers **Copy text** for the QR itself, copy the entire text beginning with `GGF1|`; don't select **Search** or copy from an OCR result. Back in Grabby Go, open **Paste from Google Lens or another QR reader**, paste and tap **Add copied QR**. Repeat for each QR. Grabby Go checks and assembles the text locally; Lens integration, offline availability and camera behavior vary by device. Use the built-in reader instead for private files and animated sequences.
 
 If a device has no camera, the receiver can import existing QR frame images, but you still need a separate way to get those images onto that device. The **Civic demo** remains available in its own mode. Its JSON is specific to the fictional pedestrian-observation demo, not a requirement for transferring files.
 
