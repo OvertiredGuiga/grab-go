@@ -75,18 +75,49 @@ for _ in $(seq 1 110); do
   sleep 3
 done
 [[ "$(timeout 6 adb -s "$ANDROID_SERIAL" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]] || { phase "INFRA: emulator boot timed out"; exit 3; }
-phase 'booted; network disabled before app is launched'
-adb shell cmd connectivity airplane-mode enable
-adb shell svc wifi disable; adb shell svc data disable
-adb shell svc bluetooth disable || phase 'Bluetooth disable command unavailable; checking resulting state'
-setting() { adb shell settings get global "$1" | tr -d '\r'; }
-is_offline() {
-  [[ "$(setting airplane_mode_on)" == 1 && "$(setting wifi_on)" == 0 ]] || return 1
-  case "$(setting bluetooth_on)" in 0|null) ;; *) return 1 ;; esac
-  adb shell dumpsys connectivity | tr -d '\r' | grep -Ex '[[:space:]]*Active default network: none[[:space:]]*' >/dev/null
+phase 'booted; proving stable offline state before install and launch'
+adb_local() { timeout 7 adb -s "$ANDROID_SERIAL" "$@"; }
+setting() { adb_local shell settings get global "$1" | tr -d '\r'; }
+configure_offline() {
+  if [[ "$(setting airplane_mode_on)" != 1 ]]; then
+    adb_local shell cmd connectivity airplane-mode enable || return 1
+  fi
+  adb_local shell svc wifi disable || return 1
+  adb_local shell svc data disable || return 1
+  adb_local shell svc bluetooth disable || phase 'Bluetooth disable command unavailable; checking resulting state'
 }
-for _ in $(seq 1 12); do is_offline && break; sleep 1; done
-is_offline || { phase 'INFRA: could not prove airplane mode and no default network'; exit 3; }
+sample_offline() {
+  local label=$1 airplane wifi bluetooth connectivity default
+  airplane=$(setting airplane_mode_on) || airplane=unreadable
+  wifi=$(setting wifi_on) || wifi=unreadable
+  bluetooth=$(setting bluetooth_on) || bluetooth=unreadable
+  if connectivity=$(adb_local shell dumpsys connectivity); then
+    default=$(printf '%s\n' "$connectivity" | tr -d '\r' | sed -nE 's/^[[:space:]]*Active default network:[[:space:]]*(.*[^[:space:]])[[:space:]]*$/\1/p')
+  else
+    default=unreadable
+  fi
+  printf '%s: airplane=%s wifi=%s bluetooth=%s default_network=%s\n' \
+    "$label" "$airplane" "$wifi" "$bluetooth" "${default:-not-reported}" >> "$out/offline-preflight.txt"
+  [[ "$airplane" == 1 && "$wifi" == 0 && ( "$bluetooth" == 0 || "$bluetooth" == null ) && "$default" == none ]]
+}
+wait_for_offline() {
+  local good=0 attempt
+  configure_offline || phase 'Offline configuration command incomplete; verifying actual state'
+  # sdksetup can briefly re-enable Wi-Fi immediately after boot. Reassert
+  # offline controls on drift; one transient disconnected sample is not enough.
+  for attempt in {1..20}; do
+    if sample_offline "pre-install $attempt"; then
+      good=$((good+1))
+      if (( good >= 3 )); then return 0; fi
+    else
+      good=0
+      configure_offline || phase 'Offline configuration command incomplete; verifying actual state'
+    fi
+    sleep 1
+  done
+  return 1
+}
+wait_for_offline || { phase 'INFRA: could not prove a stable airplane-mode state with no default network'; exit 3; }
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -94,6 +125,7 @@ adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 adb shell wm size 720x1600; adb shell wm density 220
 adb install "$apk"
 adb shell pm grant dev.grabbygo.optical android.permission.CAMERA
+sample_offline pre-launch || { phase 'INFRA: network state changed after install; app not launched'; exit 3; }
 adb shell am start -W -n dev.grabbygo.optical/com.airqr.mobile.MainActivity | tee "$out/launch.txt"
 phase 'exercising the installed app, not an image decoder'
 python3 "$ui" "$fixtures" "$expected" "$out" "$apk"
