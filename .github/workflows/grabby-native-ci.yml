@@ -46,7 +46,8 @@ jobs:
           flutter --version
           flutter config --no-analytics
           flutter pub get --enforce-lockfile
-          flutter analyze --no-pub
+          (cd rust_builder/cargokit/build_tool && dart pub get --enforce-lockfile)
+          flutter analyze --no-pub lib test
           flutter test --no-pub
           cargo test --locked --manifest-path rust/Cargo.toml --lib
       - name: Build Android release-mode candidate (ephemeral test signer)
