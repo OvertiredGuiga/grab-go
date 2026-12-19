@@ -1114,4 +1114,59 @@ mod grabby_native_optical_tests {
         let invalid = process_chunk(vec![0; 31]);
         assert_eq!(invalid.status, "Error");
     }
+
+
+    fn candidate_frames(payload: &[u8], chunks: u32) -> Vec<Vec<u8>> {
+        let encoder = Encoder::with_defaults(payload, 256);
+        encoder.get_encoded_packets(10).into_iter().map(|packet| {
+            build_streaming_packet(packet.data(), StreamingPacketHeader {
+                session_id: 0x4b47_4259,
+                chunk_id: 0,
+                total_chunks: chunks,
+                chunk_offset: 0,
+                total_size: payload.len() as u32,
+                packet_size: 256,
+                payload_id: packet.payload_id().serialize(),
+            })
+        }).collect()
+    }
+
+    #[test]
+    fn raw_camera_frames_survive_loss_and_reordering() {
+        let bytes: Vec<u8> = (0..1457).map(|i| (i % 251) as u8).collect();
+        let payload = prepare_payload("relatório.pdf", &bytes, false);
+        reset_decoder();
+        let frames = candidate_frames(&payload, 1);
+        // Skip one original frame and reverse the remainder; repair symbols
+        // should still allow the same FFI entry point as the scanner to finish.
+        let decoded = frames.into_iter().skip(1).rev().find_map(|frame| {
+            let status = process_chunk(frame);
+            assert_ne!(status.status, "Error", "{:?}", status.error_msg);
+            (status.status == "Completed").then_some(status)
+        }).expect("bounded file did not complete");
+        assert_eq!(decoded.filename.as_deref(), Some("relatório.pdf"));
+        assert_eq!(decoded.file_data.as_deref(), Some(bytes.as_slice()));
+    }
+
+    #[test]
+    fn camera_rejects_compressed_and_unexpected_chunks() {
+        let bytes: Vec<u8> = (0..1457).map(|i| (i % 251) as u8).collect();
+        reset_decoder();
+        let payload = prepare_payload("transfer.pdf", &bytes, false);
+        let multichunk = process_chunk(candidate_frames(&payload, 2).remove(0));
+        assert_eq!(multichunk.status, "Error");
+        assert_eq!(multichunk.error_msg.as_deref(), Some("Not a bounded Grabby Go stream frame"));
+        assert!(multichunk.file_data.is_none());
+
+        let compressed = prepare_payload("transfer.pdf", &bytes, true);
+        assert_eq!(compressed.first(), Some(&2));
+        assert!(compressed.len() >= 40, "exercise the compressed-data rejection, not the frame size check");
+        let rejected = candidate_frames(&compressed, 1).into_iter().find_map(|frame| {
+            let status = process_chunk(frame);
+            assert_ne!(status.status, "Completed");
+            (status.status == "Error").then_some(status)
+        }).expect("compressed payload did not result in an explicit rejection");
+        assert_eq!(rejected.error_msg.as_deref(), Some("Grabby Go requires a small uncompressed stream"));
+        assert!(rejected.file_data.is_none());
+    }
 }

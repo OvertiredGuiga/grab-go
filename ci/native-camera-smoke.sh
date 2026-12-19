@@ -6,6 +6,11 @@ apk=$(realpath "$1"); fixtures=$(realpath "$2"); mode=$3
 root=$(pwd -P); out="$root/camera-smoke-results/$mode"; mkdir -p "$out"
 ui="$(dirname "$(realpath "$0")")/native-camera-ui.py"
 [[ -f "$apk" && -f "$ui" && -f "$fixtures/expected.json" ]] || exit 2
+: "${GITHUB_SHA:?Exact CI commit required}"
+grep -Fqx "Commit: $GITHUB_SHA" "$(dirname "$apk")/BUILD.txt"
+[[ "${apk##*/}" == Grabby-Go-test.apk ]]
+apk_hash=$(sha256sum "$apk" | cut -d ' ' -f1)
+grep -Fxq "$apk_hash  ${apk##*/}" "$(dirname "$apk")/SHA256SUMS.txt"
 : "${ANDROID_HOME:?Android SDK required}"
 sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 avd="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
@@ -57,7 +62,15 @@ done
 phase 'booted; network disabled before app is launched'
 adb shell cmd connectivity airplane-mode enable
 adb shell svc wifi disable; adb shell svc data disable
-[[ "$(adb shell settings get global airplane_mode_on | tr -d '\r')" == 1 ]]
+adb shell svc bluetooth disable || phase 'Bluetooth disable command unavailable; checking resulting state'
+setting() { adb shell settings get global "$1" | tr -d '\r'; }
+is_offline() {
+  [[ "$(setting airplane_mode_on)" == 1 && "$(setting wifi_on)" == 0 ]] || return 1
+  case "$(setting bluetooth_on)" in 0|null) ;; *) return 1 ;; esac
+  adb shell dumpsys connectivity | tr -d '\r' | grep -Ex '[[:space:]]*Active default network: none[[:space:]]*' >/dev/null
+}
+for _ in $(seq 1 12); do is_offline && break; sleep 1; done
+is_offline || { phase 'INFRA: could not prove airplane mode and no default network'; exit 3; }
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
@@ -67,5 +80,5 @@ adb install "$apk"
 adb shell pm grant dev.grabbygo.optical android.permission.CAMERA
 adb shell am start -W -n dev.grabbygo.optical/com.airqr.mobile.MainActivity | tee "$out/launch.txt"
 phase 'exercising the installed app, not an image decoder'
-python3 "$ui" "$fixtures" "$expected" "$out"
+python3 "$ui" "$fixtures" "$expected" "$out" "$apk"
 phase "PASS: file saved from app matches original bytes and SHA-256 ($expected). Synthetic only."

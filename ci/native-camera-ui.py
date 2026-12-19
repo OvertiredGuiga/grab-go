@@ -9,7 +9,13 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-fixtures, name, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
+fixtures, name, out, apk = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4])
+package = "dev.grabbygo.optical"
+activity = package + "/com.airqr.mobile.MainActivity"
+build_commit = os.environ["GITHUB_SHA"]
+assert re.fullmatch(r"[0-9a-f]{40}", build_commit), "Expected exact GitHub commit SHA"
+with apk.open("rb") as f:
+    apk_sha256 = hashlib.file_digest(f, "sha256").hexdigest()
 assert name in ("grabby-test.txt", "grabby-test.pdf")
 assert os.environ["ANDROID_SERIAL"] == "emulator-5556"
 meta = json.loads((fixtures / "expected.json").read_text())[name]
@@ -64,7 +70,7 @@ def find(label, *, timeout=70, scroll=False):
                 if marker in labels and marker not in reported:
                     reported.add(marker)
                     stage("observed: " + labels[:160])
-            if matches(node, label) and node.get("enabled") != "false":
+            if matches(node, label) and node.get("enabled") != "false" and bounds(node):
                 return node
         if scroll and time.monotonic() - last_scroll >= 8:
             adb("shell", "input", "swipe", "360", "1200", "360", "550", "300")
@@ -73,13 +79,33 @@ def find(label, *, timeout=70, scroll=False):
     raise RuntimeError("Timed out waiting for visible UI: " + label)
 
 
+def bounds(node):
+    m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+    if not m:
+        return None
+    x1, y1, x2, y2 = map(int, m.groups())
+    return (x1, y1, x2, y2) if x2 > x1 and y2 > y1 else None
+
+
 def tap(label, **kw):
-    node = find(label, **kw)
-    x1, y1, x2, y2 = map(int, re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", "")).groups())
+    x1, y1, x2, y2 = bounds(find(label, **kw))
     adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
     stage("tapped: " + label)
 
 
+def verify_offline(when):
+    settings = {name: adb("shell", "settings", "get", "global", name)
+                for name in ("airplane_mode_on", "wifi_on", "bluetooth_on")}
+    network = adb("shell", "dumpsys", "connectivity")
+    no_default_network = bool(re.search(r"^\s*Active default network: none\s*$", network, re.M))
+    stage(f"{when}: {settings}, no default network={no_default_network}")
+    if (settings["airplane_mode_on"] != "1" or settings["wifi_on"] != "0"
+            or settings["bluetooth_on"] not in ("0", "null") or not no_default_network):
+        raise RuntimeError(f"Offline conditions not proved {when}")
+    return {**settings, "no_default_network": no_default_network}
+
+
+first_offline = verify_offline("initial app launch")
 find("Choose local file")  # fails if native Rust engine did not load
 tap("Receive")
 tap("Start camera", scroll=True)
@@ -100,6 +126,28 @@ if len(candidates) != 1:
 data = adb("exec-out", "cat", candidates[0], raw=True)
 if data != original or hashlib.sha256(data).hexdigest() != meta["sha256"]:
     raise RuntimeError("Saved file differs from original synthetic fixture")
+stage("initial transfer: saved file matches fixture byte for byte")
+adb("shell", "am", "force-stop", package)
+for _ in range(14):
+    stopped = adb("shell", f"pidof {package} || true") == ""
+    if stopped:
+        break
+    time.sleep(0.4)
+if not stopped:
+    raise RuntimeError("App process still running after force-stop")
+verify_offline("process stopped")
+launch = adb("shell", "am", "start", "-W", "-n", activity)
+(out / "relaunch.txt").write_text(launch + "\n")
+if not re.search(r"^Status: ok$", launch, re.M):
+    raise RuntimeError("Could not reopen the installed app")
+find("Choose local file")
+reopen_offline = verify_offline("after reopening")
+if adb("exec-out", "cat", candidates[0], raw=True) != original:
+    raise RuntimeError("Saved file differs from fixture after reopening")
+stage("cold reopen while still offline: native engine opened and saved bytes unchanged")
 (out / "verified.json").write_text(json.dumps({"name": name, "bytes": len(data),
     "sha256": hashlib.sha256(data).hexdigest(), "identical": True,
+    "build_commit": build_commit, "apk_sha256": apk_sha256,
+    "initial_offline": first_offline, "reopened_offline": reopen_offline,
+    "native_camera_permission": "pregranted by test harness",
     "scope": "API 35 synthetic camera, not physical hardware"}, indent=2) + "\n")
