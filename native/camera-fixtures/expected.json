@@ -1,0 +1,18 @@
+{
+  "grabby-test.bin": {
+    "bytes": 4096,
+    "sha256": "281a2004b8bd8514bd469cc7d62e268fd11e1af3ab1e73b2a274030ce4334c80"
+  },
+  "grabby-test.pdf": {
+    "bytes": 596,
+    "sha256": "f825c655cf51a2c4f29392372af5645ec8b7c3f90c55babecac43164d8439994"
+  },
+  "grabby-test.png": {
+    "bytes": 3940,
+    "sha256": "2b6824b0d32cf6427b828d94a6789cb52370d12594dd0522e78eb82e8177c8c1"
+  },
+  "grabby-test.txt": {
+    "bytes": 28,
+    "sha256": "a96f8999333e0ed483e4934f2ee439c945f4243d3c8dab3c01bea9aef6dce2f1"
+  }
+}

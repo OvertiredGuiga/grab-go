@@ -1,0 +1,139 @@
+name: Grabby Go Android candidate
+
+'on':
+  push:
+    branches: [android-native-test]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grabby-native-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out this candidate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install pinned Flutter and Android build tools
+        env:
+          FLUTTER_COMMIT: 8b872868494e429d94fa06dca855c306438b22c0
+          NDK: 28.2.13676358
+        run: |
+          set -euo pipefail
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+          git clone --quiet --depth 1 --branch 3.38.6 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-33" "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "ndk;$NDK"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          rustc --version
+      - name: Resolve locked dependencies and run host checks
+        working-directory: native/apps/flutter
+        run: |
+          set -euo pipefail
+          flutter --version
+          flutter config --no-analytics
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          flutter test --no-pub
+          cargo test --locked --manifest-path rust/Cargo.toml --lib
+      - name: Build Android release-mode candidate (ephemeral test signer)
+        working-directory: native/apps/flutter
+        run: |
+          set -euo pipefail
+          test ! -e android/key.properties
+          wrapper=android/gradle/wrapper/gradle-wrapper.jar
+          verified_wrapper=7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172
+          if ! printf '%s  %s\n' "$verified_wrapper" "$wrapper" | sha256sum --check --status; then
+            curl --fail --show-error --silent --location --retry 3 --proto '=https' -o "$wrapper" https://raw.githubusercontent.com/gradle/gradle/34c560e3be961658a6fbcd7170ec2443a228b109/gradle/wrapper/gradle-wrapper.jar
+          fi
+          printf '%s  %s\n' "$verified_wrapper" "$wrapper" | sha256sum --check
+          props=android/gradle/wrapper/gradle-wrapper.properties
+          grep -Fqx 'distributionUrl=https\://services.gradle.org/distributions/gradle-8.14-all.zip' "$props"
+          sed -i '/^distributionSha256Sum=/d' "$props"
+          printf '\ndistributionSha256Sum=efe9a3d147d948d7528a9887fa35abcf24ca1a43ad06439996490f77569b02d1\n' >> "$props"
+          chmod +x android/gradlew rust_builder/cargokit/run_build_tool.sh
+          flutter build apk --release --no-pub --target-platform android-arm64,android-x64
+      - name: Inspect the APK and stage the download
+        working-directory: native/apps/flutter
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/ci-output"
+          mkdir -p "$out"
+          apk="$out/Grabby-Go-test.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk" > "$out/signature.txt"
+          analyzer="$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer"
+          test "$("$analyzer" manifest application-id "$apk")" = dev.grabbygo.optical
+          min="$("$analyzer" manifest min-sdk "$apk")"
+          [[ "$min" = 24 ]] || { echo "Expected minSdk 24; found $min"; exit 1; }
+          "$analyzer" manifest permissions "$apk" > "$out/permissions.txt"
+          grep -Fxq android.permission.CAMERA "$out/permissions.txt"
+          if grep -Ex 'android\.permission\.(INTERNET|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE|READ_MEDIA_.*)' "$out/permissions.txt"; then
+            echo 'Unexpected network or broad storage permission'; exit 1
+          fi
+          python3 - "$apk" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              names=set(z.namelist())
+              for abi in ('arm64-v8a','x86_64'):
+                  for lib in ('libflutter.so','libapp.so','librust_lib_airqr_mobile.so'):
+                      assert f'lib/{abi}/{lib}' in names, (abi,lib)
+                  assert any(s.startswith(f'lib/{abi}/') and 'barcod' in s.lower() for s in names), f'no packaged barcode library for {abi}'
+          PY
+          (cd android && ./gradlew -q :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency com.google.mlkit:barcode-scanning) > "$out/barcode-dependency.txt"
+          grep -Eq '^com\.google\.mlkit:barcode-scanning:17\.3\.0([[:space:]]|$)' "$out/barcode-dependency.txt"
+          (cd "$out" && sha256sum Grabby-Go-test.apk > SHA256SUMS.txt)
+          printf 'Commit: %s\nMin SDK: %s\nABIs: arm64-v8a and x86_64\nTest signature only. Camera verification is separate.\n' "$GITHUB_SHA" "$min" > "$out/BUILD.txt"
+      - name: Upload verified test package (not a release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Grabby-Go-Android-test
+          path: ci-output/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  camera:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        input: [static, animated]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: Grabby-Go-Android-test
+          path: CI-APK
+      - name: Exercise the native camera offline
+        env:
+          INPUT: ${{ matrix.input }}
+        run: |
+          set -euo pipefail
+          (cd CI-APK && sha256sum -c SHA256SUMS.txt)
+          bash ci/native-camera-smoke.sh CI-APK/Grabby-Go-test.apk native/camera-fixtures "$INPUT"
+      - name: Preserve synthetic camera diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Grabby-Go-camera-${{ matrix.input }}
+          path: camera-smoke-results/
+          if-no-files-found: warn
+          retention-days: 7

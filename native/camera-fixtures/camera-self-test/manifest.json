@@ -1,0 +1,21 @@
+{
+  "purpose": "Synthetic camera-only diagnostic; these are not file transfer packets.",
+  "samples": [
+    {
+      "file": "camera-short.png",
+      "packetBytes": 67,
+      "modules": 37,
+      "quietZoneModules": 4,
+      "sha256": "4c8dbcd0ecd1f86722fcf3162ae7dcda51db0a31391c51a68628e9473d09c207",
+      "packetBase64": "AgCo/xIAAAAAAAAAAQAAAAAAAAAAAAAAgAAgAAAABAAAAAAAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAfw=="
+    },
+    {
+      "file": "camera-standard.png",
+      "packetBytes": 285,
+      "modules": 65,
+      "quietZoneModules": 4,
+      "sha256": "52b997bd141ccb0cd778dbc2ab8e3c6c7ea25ac250ccdcefd70438838bbaf806",
+      "packetBase64": "AgCo/xIAAAAAAAAAAQAAAAAAAAAAAAAD6AD6AAAABAAAAAAAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf/zEAf4Cf"
+    }
+  ]
+}
