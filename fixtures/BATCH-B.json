@@ -1,0 +1,38 @@
+{
+  "schema": "civic-route-evidence/v1",
+  "batch_id": "BATCH-B",
+  "observations": [
+    {
+      "observation_id": "OBS-B01",
+      "site_id": "P1",
+      "indicator": "crossing",
+      "window": "2030-04-16 AM",
+      "value": "issue",
+      "reference": "REF-B01"
+    },
+    {
+      "observation_id": "OBS-B02",
+      "site_id": "P1",
+      "indicator": "lighting",
+      "window": "2030-04-16 PM",
+      "value": "good",
+      "reference": "REF-B02"
+    },
+    {
+      "observation_id": "OBS-B03",
+      "site_id": "P2",
+      "indicator": "lighting",
+      "window": "2030-04-16 PM",
+      "value": "issue",
+      "reference": "REF-B03"
+    },
+    {
+      "observation_id": "OBS-B04",
+      "site_id": "P3",
+      "indicator": "sidewalk",
+      "window": "2030-04-16 PM",
+      "value": "good",
+      "reference": "REF-B04"
+    }
+  ]
+}

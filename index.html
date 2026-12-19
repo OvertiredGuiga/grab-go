@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Grab Go · Route evidence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Grab Go <span data-t="fiction">FICTIONAL DEMO</span></div>
+  <label><span data-t="language">Language</span> <select id="language"><option value="en">English</option><option value="pt-BR">Português (Brasil)</option></select></label>
+</header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+  <p class="eyebrow" data-t="eyebrow">CIVIC ACCESSIBILITY · OFFLINE EVIDENCE</p>
+  <h1 id="page-title" data-t="title">Pedestrian route evidence</h1>
+  <p data-t="route">Praça de Desembarque do Aeroporto Municipal de Vila Ipê → Main gate of Escola Municipal Horizonte</p>
+  <p class="caveat" data-t="scope">Fictitious public streets only. No airport or school interiors, personal information, photos, GPS, or access-control details. This does not establish accessibility compliance.</p>
+</section>
+<ol class="points" aria-label="Route points">
+  <li><strong>P1</strong><span data-t="p1">Public crossing after the arrival square</span></li>
+  <li><strong>P2</strong><span data-t="p2">Public sidewalk on the connecting avenue</span></li>
+  <li><strong>P3</strong><span data-t="p3">Public crossing outside the main gate</span></li>
+</ol>
+<nav class="tabs" aria-label="Workspace">
+  <button id="field-tab" type="button" data-t="field">Field phone</button>
+  <button id="desk-tab" type="button" data-t="desk">Coordinator laptop</button>
+</nav>
+<noscript><p>Enable JavaScript. / Ative JavaScript.</p></noscript>
+<section id="field-pane" class="card">
+  <h2 data-t="record">Record an observation</h2>
+  <p data-t="privacy">Use only a coded reference for the note. Observation evidence does not include images. QR camera frames are not saved or sent.</p>
+  <form id="observation">
+    <div class="grid">
+      <label><span data-t="point">Point</span><select id="site"><option>P1</option><option>P2</option><option>P3</option></select></label>
+      <label><span data-t="indicator">Indicator</span><select id="indicator"><option value="crossing" data-t="crossing">Crossing</option><option value="sidewalk" data-t="sidewalk">Sidewalk</option><option value="lighting" data-t="lighting">Lighting</option></select></label>
+      <label><span data-t="date">Date</span><input id="date" type="date" required></label>
+      <label><span data-t="period">Window</span><select id="period"><option value="" data-t="allDay">Date only</option><option>AM</option><option>PM</option></select></label>
+      <label><span data-t="outcome">Observation</span><select id="value"><option value="good" data-t="good">No issue observed</option><option value="issue" data-t="issue">Issue observed</option><option value="not_observed" data-t="not_observed">Not observed</option></select></label>
+      <label><span data-t="reference">Reference code</span><input id="reference" pattern="[A-Z0-9][A-Z0-9\-]{1,31}" placeholder="REF-A01" maxlength="32" required autocomplete="off" spellcheck="false"></label>
+    </div>
+    <button type="submit" class="accent" data-t="add">Add observation</button>
+  </form>
+  <p id="field-status" role="status" class="status"></p>
+  <div class="actions">
+    <label><span data-t="sample">Synthetic test batch</span> <select id="sample"><option>A</option><option>B</option><option>C</option></select></label>
+    <button id="load-sample" type="button" data-t="loadSample">Load sample on sender</button>
+  </div>
+  <h3 data-t="draft">Draft batch</h3>
+  <p id="draft-summary"></p>
+  <div class="table-wrap"><table id="draft-table"></table></div>
+  <div class="actions">
+    <button id="send" class="accent" type="button" data-t="send">Start QR sequence</button>
+    <button id="pause" type="button" data-t="pause">Pause QR</button>
+    <button id="save" type="button" data-t="save">Save batch JSON (manual)</button>
+    <button id="clear" type="button" data-t="clear">New draft</button>
+  </div>
+  <div id="qr-box" hidden class="qr-box">
+    <canvas id="qr" role="img" aria-label="Optical QR data"></canvas>
+    <p id="qr-progress" class="status"></p>
+  </div>
+</section>
+<section id="desk-pane" hidden class="card">
+  <h2 data-t="receive">Receive and review</h2>
+  <p data-t="lightOnly">The QR codes contain the batch data, not a URL. Point the laptop camera at the sender's screen; interrupted sequences do not add observations until complete.</p>
+  <div class="actions">
+    <button id="camera" class="accent" type="button" data-t="camera">Start camera</button>
+    <button id="stop-camera" type="button" data-t="stopCamera">Stop camera</button>
+    <button id="image-button" type="button" data-t="readImage">Read QR image</button>
+    <button id="manual-button" type="button" data-t="manual">Import batch JSON (manual)</button>
+    <button id="demo" type="button" data-t="demo">Load synthetic demo</button>
+    <input type="file" id="image" accept="image/png,image/jpeg,image/webp" hidden>
+    <input type="file" id="manual-file" accept=".json,application/json" hidden>
+  </div>
+  <video id="camera-preview" playsinline muted hidden aria-label="QR camera"></video>
+  <canvas id="capture" hidden></canvas>
+  <p id="desk-status" role="status" class="status"></p>
+  <h3 data-t="incomplete">Incomplete QR batches</h3>
+  <ul id="pending"></ul>
+  <p id="demo-trace" class="status" hidden></p>
+  <h3 data-t="report">Review report</h3>
+  <p id="review-summary"></p>
+  <p data-t="interpret">Unknown means unobserved or missing; it does not mean clear. Conflicting observations remain visible for review, without averaging or overwriting.</p>
+  <div class="table-wrap"><table id="review-table"></table></div>
+  <h3 data-t="details">Independent observations</h3>
+  <div class="table-wrap"><table id="detail-table"></table></div>
+  <button id="export" type="button" data-t="export">Export CSV</button>
+</section>
+<footer data-t="footer">Optical transport is not private from another camera with a view of the sender's screen. Integrity checks do not authenticate the source.</footer>
+</main>
+<script src="vendor/qr-generator.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="optical.js"></script>
+<script src="core.js"></script>
+<script src="fixtures/field_evidence_fixture.js"></script>
+<script src="app.js"></script>
+</body></html>

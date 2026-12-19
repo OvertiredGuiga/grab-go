@@ -1,0 +1,13 @@
+batch_id,observation_id,site_id,indicator,window,value,reference,conflict_in_group
+BATCH-A,OBS-A01,P1,crossing,2030-04-16 AM,good,REF-A01,true
+BATCH-B,OBS-B01,P1,crossing,2030-04-16 AM,issue,REF-B01,true
+BATCH-B,OBS-B02,P1,lighting,2030-04-16 PM,good,REF-B02,false
+BATCH-C,OBS-C01,P1,sidewalk,2030-04-17 AM,good,REF-C01,false
+BATCH-C,OBS-C04,P2,crossing,2030-04-17 PM,not_observed,REF-C04,false
+BATCH-B,OBS-B03,P2,lighting,2030-04-16 PM,issue,REF-B03,false
+BATCH-A,OBS-A02,P2,sidewalk,2030-04-16 AM,issue,REF-A02,false
+BATCH-C,OBS-C02,P2,sidewalk,2030-04-17 AM,good,REF-C02,false
+BATCH-A,OBS-A03,P3,crossing,2030-04-16 AM,good,REF-A03,false
+BATCH-C,OBS-C03,P3,crossing,2030-04-17 AM,issue,REF-C03,false
+BATCH-A,OBS-A04,P3,lighting,2030-04-16 PM,not_observed,REF-A04,false
+BATCH-B,OBS-B04,P3,sidewalk,2030-04-16 PM,good,REF-B04,false
