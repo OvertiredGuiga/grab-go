@@ -1,6 +1,6 @@
 /* Grabby Go: only immutable app shell files are eligible for offline caching. */
 "use strict";
-const REVISION="c919daa6afdaf192";
+const REVISION="668328e75eb16335";
 const PREFIX="grab-go-static-";
 const CACHE=PREFIX+REVISION;
 const SCOPE=new URL("./",self.location.href);

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Grabby Go",
   "short_name": "Grabby Go",
-  "description": "Offline optical QR exchange for fictitious public route evidence.",
+  "description": "Offline optical file transfer through animated QR codes; optional civic evidence demo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

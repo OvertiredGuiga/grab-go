@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6NTOYl/nyjBPnCQ/2yA6rBqaMSP+w8ujJCDyOy603is=' 'sha256-J1E8xk8nV+mEwB+fTL3Gjksy0mCVDb7/Vo8LtRX2MK0=' 'sha256-9gvUoLRQeHs8aGHzHaBBJBsDbqqk/z+PHf3h0F7KRUw=' 'sha256-LSHSIo1gW8waibBnlworn7Y9sWq4/HmtFo/z4dNiefo=' 'sha256-h36bX0m7KljYdfVqbYY+7rkfQc6WkduK7j1CzQJn5pM=' 'sha256-aUKmGc5VwkamP4eGm8RWL5cVytUuIc8sEWhCIEchWqU=' 'sha256-eZottgzvcINKO1+xVAU30EnxaqM7XwdmCiJDFETk7RI=' 'sha256-1r+eYMZVQcBYj93sBJJ9gsVx/kI3ITR3X2akc/XUgxA='; style-src 'sha256-y0c2fz8IVJFyQ6kaoqDYPGFs/q6ZoBSkdq0zQ/vFaAI='; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; font-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Grabby Go · Route evidence</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6NTOYl/nyjBPnCQ/2yA6rBqaMSP+w8ujJCDyOy603is=' 'sha256-J1E8xk8nV+mEwB+fTL3Gjksy0mCVDb7/Vo8LtRX2MK0=' 'sha256-9gvUoLRQeHs8aGHzHaBBJBsDbqqk/z+PHf3h0F7KRUw=' 'sha256-LSHSIo1gW8waibBnlworn7Y9sWq4/HmtFo/z4dNiefo=' 'sha256-h36bX0m7KljYdfVqbYY+7rkfQc6WkduK7j1CzQJn5pM=' 'sha256-aUKmGc5VwkamP4eGm8RWL5cVytUuIc8sEWhCIEchWqU=' 'sha256-WvmV2uIU78AbP8qCnhF29XnGH4s2BnbF0aKo6fnBFgQ=' 'sha256-1r+eYMZVQcBYj93sBJJ9gsVx/kI3ITR3X2akc/XUgxA=' 'sha256-AoSmi6wIQss1Y76gc8l4IuMfD+bDzE1jUint/bYrrZk=' 'sha256-iwVhTk5SJAacwU61pN67QsmC0fu03BnyH7cd/3iCvRY='; style-src 'sha256-eNP2w+2p+ystNzTPJrq6DvGje9xLqKCo7Hf50KhtscU='; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; font-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Grabby Go · File transfer</title>
 <style>
 :root{background:#f1f5f1;color:#1b2e29;font:16px/1.52 system-ui,sans-serif;--accent:#18675b;--ink:#1b2e29;--line:#c3d4cd;--soft:#405951}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0} header,main{width:min(1100px,100%);margin:auto;padding:15px clamp(12px,3vw,24px)}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.brand{font-weight:850;letter-spacing:.08em;color:var(--accent)}.brand span{margin-left:7px;color:var(--soft);font-size:.68rem}
@@ -21,6 +21,8 @@ html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none
 
 
 .offline-protection{margin-top:8px;padding-top:9px;border-top:1px solid #bed3c9}.offline-protection .caveat{margin-top:4px}
+
+.grabby-modes{margin-top:0}.grabby-transfer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.grabby-transfer label{margin-top:7px}.grabby-transfer input[type="file"]{display:block;width:100%;min-width:0}.grabby-transfer input[type="text"]{width:100%;max-width:280px;margin:0 0 4px}.grabby-transfer input[type="number"]{width:min(100%,125px);display:block}.grabby-transfer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grabby-transfer p{overflow-wrap:anywhere}#file-qr{display:block;width:min(100%,510px);height:auto;image-rendering:pixelated;background:#fff}#file-camera-preview{display:block;max-width:100%;max-height:42vh;background:#16251f;border-radius:9px}.file-advanced{margin-top:9px;font-size:.9rem}.file-advanced summary{cursor:pointer;font-weight:650}.file-advanced button{margin:4px 0}#file-progress{width:100%;accent-color:#18675b}#file-result{font-weight:700}#offline-shell{margin:12px 0}.grabby-modes [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}@media(max-width:720px){.grabby-transfer{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -29,16 +31,15 @@ html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none
 </head>
 <body>
 <header>
-  <div class="brand">Grabby Go <span data-t="fiction">FICTIONAL DEMO</span></div>
+  <div class="brand">Grabby Go <span class="standalone-en">OPTICAL FILE TRANSFER</span><span class="standalone-pt">TRANSFERÊNCIA ÓPTICA</span></div>
   <label><span data-t="language">Language</span> <select id="language"><option value="en">English</option><option value="pt-BR">Português (Brasil)</option></select></label>
 </header>
 <main>
-<section class="hero" aria-labelledby="page-title">
-  <p class="eyebrow" data-t="eyebrow">CIVIC ACCESSIBILITY · OFFLINE EVIDENCE</p>
-  <h1 id="page-title" data-t="title">Pedestrian route evidence</h1>
-  <p data-t="route">Praça de Desembarque do Aeroporto Municipal de Vila Ipê → Main gate of Escola Municipal Horizonte</p>
-  <p class="caveat" data-t="scope">Fictitious public streets only. No airport or school interiors, personal information, photos, GPS, or access-control details. This does not establish accessibility compliance.</p>
-
+<nav class="tabs grabby-modes" aria-label="Grabby Go">
+<button type="button" id="file-tab" aria-pressed="true"><span class="standalone-en">File transfer</span><span class="standalone-pt">Transferir arquivos</span></button>
+<button type="button" id="civic-tab" aria-pressed="false"><span class="standalone-en">Civic demo</span><span class="standalone-pt">Demonstração cívica</span></button>
+</nav>
+<section id="offline-shell" class="card" aria-label="Offline setup / Configuração offline">
 <p id="offline-status" class="status" data-state="pending" role="status"><strong class="standalone-en" id="offline-en">Preparing offline use…</strong><strong class="standalone-pt" id="offline-pt">Preparando o uso offline…</strong></p>
 <button type="button" id="pwa-install" hidden><span class="standalone-en">Install Grabby Go</span><span class="standalone-pt">Instalar Grabby Go</span></button>
 <p class="caveat standalone-en">Open once online and wait for the offline check. Install from your browser menu or bookmark this page. If installed, open the icon once while online and check the status there too.</p>
@@ -48,6 +49,75 @@ html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none
   <p id="offline-persist-status" class="status" role="status" data-state="checking"><span class="standalone-en" id="offline-persist-en">Checking storage protection…</span><span class="standalone-pt" id="offline-persist-pt" lang="pt-BR">Verificando a proteção do armazenamento…</span></p>
   <p id="offline-persist-note" class="caveat"><span class="standalone-en">Optional: asks this browser to keep this site’s storage from being automatically cleared. It does not download the app, change the offline-ready status, or protect against manually clearing site data. Export records you need to keep.</span><span class="standalone-pt" lang="pt-BR">Opcional: pede ao navegador que preserve o armazenamento deste site contra limpeza automática. Não baixa o app, não altera a confirmação de uso offline nem protege contra a limpeza manual dos dados do site. Exporte os registros que quiser guardar.</span></p>
 </div>
+</section>
+<noscript><p>Open in a browser that runs JavaScript. / Abra em um navegador que execute JavaScript.</p></noscript>
+<div id="file-view">
+<section class="hero" aria-labelledby="file-heading">
+<p class="eyebrow"><span class="standalone-en">SCREEN TO CAMERA</span><span class="standalone-pt">DA TELA PARA A CÂMERA</span></p>
+<h1 id="file-heading"><span class="standalone-en">Transfer files by QR</span><span class="standalone-pt">Transfira arquivos por QR</span></h1>
+<p class="standalone-en">Send a PDF, photo, document or any other file up to 2 MiB. The QR sequence carries the file bytes, not a link. No upload, Wi-Fi, Bluetooth or cable is used for the transfer.</p>
+<p class="standalone-pt">Envie um PDF, foto, documento ou qualquer outro arquivo de até 2 MiB. A sequência de QR leva os próprios dados, não um link. A transferência não usa upload, Wi-Fi, Bluetooth nem cabo.</p>
+<p class="caveat standalone-en">Try a 10–20 KiB file first and keep the screen and camera steady. Large files can take many minutes. The displayed loop estimate is not a transfer-time guarantee. This is not encryption: another camera with a view of the screen can copy the QR sequence.</p>
+<p class="caveat standalone-pt">Teste primeiro com um arquivo de 10 a 20 KiB e mantenha a tela e a câmera firmes. Arquivos grandes podem demorar muitos minutos. A estimativa de uma repetição não garante o tempo de transferência. Não há criptografia: outra câmera com visão da tela pode copiar a sequência de QR.</p>
+</section>
+<div class="grabby-transfer">
+<section id="file-send-card" class="card" aria-label="Send a file / Enviar arquivo">
+<h2><span class="standalone-en">Send a file</span><span class="standalone-pt">Enviar arquivo</span></h2>
+<label><span class="standalone-en">Choose any file</span><span class="standalone-pt">Escolha qualquer arquivo</span><input type="file" id="file-source"></label>
+<p id="file-choice" class="status"></p>
+<div class="actions">
+<button type="button" class="accent" id="file-show" disabled><span class="standalone-en">Show QR</span><span class="standalone-pt">Mostrar QR</span></button>
+<button type="button" id="file-pause" disabled><span class="standalone-en">Pause</span><span class="standalone-pt">Pausar</span></button>
+<button type="button" id="file-resume" disabled><span class="standalone-en">Resume</span><span class="standalone-pt">Retomar</span></button>
+</div>
+<p id="file-send-status" class="status" role="status"></p>
+<section id="file-qr-box" hidden>
+<canvas id="file-qr" role="img" aria-label="File data QR / QR com dados do arquivo"></canvas>
+<p id="file-frame" class="status"></p>
+<p id="file-loop-estimate" class="status"></p>
+<details class="file-advanced">
+<summary><span class="standalone-en">Playback and missing frames</span><span class="standalone-pt">Reprodução e quadros faltantes</span></summary>
+<div class="grid">
+<label><span class="standalone-en">Playback interval</span><span class="standalone-pt">Intervalo entre quadros</span><select id="file-rate"><option value="700">700 ms</option><option value="420" selected>420 ms</option><option value="260">260 ms</option><option value="180">180 ms</option></select></label>
+<label><span class="standalone-en">Jump to frame</span><span class="standalone-pt">Ir para o quadro</span><input type="number" id="file-jump" min="1" step="1"></label>
+</div>
+<button type="button" id="file-jump-go"><span class="standalone-en">Go to frame</span><span class="standalone-pt">Ir para o quadro</span></button>
+<label><span class="standalone-en">Repeat missing frames, e.g. 1, 4–7</span><span class="standalone-pt">Repetir quadros faltantes, ex.: 1, 4–7</span><input type="text" id="file-repeat-list" maxlength="512" autocomplete="off" spellcheck="false" placeholder="1, 4-7"></label>
+<button type="button" id="file-repeat"><span class="standalone-en">Repeat selection</span><span class="standalone-pt">Repetir seleção</span></button>
+<button type="button" id="file-repeat-all"><span class="standalone-en">Repeat all frames</span><span class="standalone-pt">Repetir todos</span></button>
+</details>
+</section>
+</section>
+<section id="file-receive-card" class="card" aria-label="Receive a file / Receber arquivo">
+<h2><span class="standalone-en">Receive a file</span><span class="standalone-pt">Receber arquivo</span></h2>
+<p class="caveat standalone-en">Point the camera at the sender’s screen. Missed frames can arrive on the next loop. Keep this page open until you save the verified file.</p>
+<p class="caveat standalone-pt">Aponte a câmera para a tela emissora. Os quadros faltantes podem chegar na próxima repetição. Mantenha esta página aberta até salvar o arquivo verificado.</p>
+<div class="actions">
+<button type="button" class="accent" id="file-camera"><span class="standalone-en">Start camera</span><span class="standalone-pt">Iniciar câmera</span></button>
+<button type="button" id="file-stop-camera" disabled><span class="standalone-en">Stop camera</span><span class="standalone-pt">Parar câmera</span></button>
+<button type="button" id="file-images-button"><span class="standalone-en">Read QR image</span><span class="standalone-pt">Ler imagem de QR</span></button>
+<input type="file" id="file-images" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<button type="button" id="file-reset" disabled><span class="standalone-en">Reset receiver</span><span class="standalone-pt">Limpar receptor</span></button>
+</div>
+<video id="file-camera-preview" playsinline muted hidden aria-label="QR camera / Câmera QR"></video>
+<canvas id="file-capture" hidden></canvas>
+<progress id="file-progress" max="1" value="0" aria-label="Frames received / Quadros recebidos"></progress>
+<p id="file-receive-status" class="status" role="status"></p>
+<p id="file-missing" class="status"></p>
+<p id="file-result" class="status"></p>
+<button type="button" id="file-save" class="accent" disabled><span class="standalone-en">Save file</span><span class="standalone-pt">Salvar arquivo</span></button>
+<p class="caveat standalone-en">Grabby Go checks whether the bytes arrived intact, but does not verify who sent them or whether the file is safe. It never opens the received file automatically.</p>
+<p class="caveat standalone-pt">O Grabby Go confere se os dados chegaram íntegros, mas não verifica quem enviou nem se o arquivo é seguro. O app nunca abre o arquivo recebido automaticamente.</p>
+</section>
+</div>
+</div>
+<div id="civic-view" hidden>
+<section class="hero" aria-labelledby="page-title">
+  <p class="eyebrow" data-t="eyebrow">CIVIC ACCESSIBILITY · OFFLINE EVIDENCE</p>
+  <h1 id="page-title" data-t="title">Pedestrian route evidence</h1>
+  <p data-t="route">Praça de Desembarque do Aeroporto Municipal de Vila Ipê → Main gate of Escola Municipal Horizonte</p>
+  <p class="caveat" data-t="scope">Fictitious public streets only. No airport or school interiors, personal information, photos, GPS, or access-control details. This does not establish accessibility compliance.</p>
+
 </section>
 <ol class="points" aria-label="Route points">
   <li><strong>P1</strong><span data-t="p1">Public crossing after the arrival square</span></li>
@@ -120,6 +190,7 @@ html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none
 </section>
 <footer data-t="footer">Optical transport is not private from another camera with a view of the sender's screen. Integrity checks do not authenticate the source.</footer>
 
+</div>
 <details id="standalone-info" class="standalone-info">
   <summary><span class="standalone-en">Offline use and third-party licenses</span><span class="standalone-pt">Uso offline e licenças de terceiros</span></summary>
   <p class="standalone-en">After the offline check, you can reopen this page without a connection. The sender can display the QR with no camera permission. The receiver still needs browser camera permission; test it before using the app in the field. Use the same browser or installed app you prepared.</p>
@@ -13548,7 +13619,7 @@ globalThis.CivicFixture = {
 <script>
 (() => {
   "use strict";
-  const expected="c919daa6afdaf192";
+  const expected="668328e75eb16335";
   const status=document.getElementById("offline-status");
   const en=document.getElementById("offline-en");
   const pt=document.getElementById("offline-pt");
@@ -13667,6 +13738,479 @@ globalThis.CivicFixture = {
       show(granted?"granted":"not-protected");
     }catch{if(startup===attempt)show("error");}
   })();
+})();
+
+</script>
+<script>
+/* Grabby: local optical framing of one user-selected file at a time.
+ * GGF1 is distinct from civic CR1. CRC32 and SHA-256 detect corruption only.
+ * No network, storage, automatic file launch or trust in a visible QR sender.
+ */
+(function (root) {
+  "use strict";
+  const prefix = "GGF1";
+  const maxBytes = 2 * 1024 * 1024;
+  const maxNameBytes = 160;
+  const chunkSizes = Object.freeze([224, 384, 576]);
+  const defaultChunkBytes = 384;
+  const maxEnvelope = maxBytes + maxNameBytes + 2;
+  const maxParts = Math.ceil(maxEnvelope / chunkSizes[0]);
+  const maxFrameChars = 904;
+  const maxImagePixels = 1920 * 1080;
+  const numberPattern = /^(?:0|[1-9]\d{0,6})$/;
+  const idPattern = /^[a-f0-9]{24}$/;
+  const hashPattern = /^[a-f0-9]{64}$/;
+  const crcPattern = /^[a-f0-9]{8}$/;
+  const dataPattern = /^[A-Za-z0-9_-]+$/;
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder("utf-8", {fatal:true, ignoreBOM:true});
+  const crcTable = Uint32Array.from({length:256}, (_, x) => {
+    for (let i = 0; i < 8; i++) x = (x >>> 1) ^ ((x & 1) ? 0xedb88320 : 0);
+    return x >>> 0;
+  });
+
+  function fail(code) {
+    const error = new Error(code);
+    error.code = code;
+    throw error;
+  }
+  function crc32(text) {
+    let v = 0xffffffff;
+    for (let i = 0; i < text.length; i++) v = (v >>> 8) ^ crcTable[(v ^ text.charCodeAt(i)) & 0xff];
+    return ((v ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0");
+  }
+  const hex = bytes => Array.from(bytes, x => x.toString(16).padStart(2, "0")).join("");
+  async function digest(bytes) {
+    if (!root.crypto?.subtle) fail("integrityUnavailable");
+    return hex(new Uint8Array(await root.crypto.subtle.digest("SHA-256", bytes)));
+  }
+
+  function safeFilename(input) {
+    let name = typeof input === "string" ? input.slice(0, 1024).normalize("NFKC").split(/[\\/\u2044\u2215]/u).pop() : "";
+    name = name.replace(/[\p{Cc}\p{Cf}\p{Cs}<>:"|?*]/gu, "_").trim().replace(/^\.+|[. ]+$/g, "").trim();
+    if (!name) return "download.bin";
+    if (/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name)) name = "_" + name;
+    if (encoder.encode(name).length <= maxNameBytes) return name;
+    const suffix = name.match(/\.[A-Za-z0-9]{1,16}$/)?.[0] || "";
+    const stem = suffix ? name.slice(0, -suffix.length) : name;
+    let output = "", byteCount = 0;
+    for (const ch of stem) {
+      const n = encoder.encode(ch).length;
+      if (byteCount + n + suffix.length > maxNameBytes) break;
+      output += ch;
+      byteCount += n;
+    }
+    return (output.trim().replace(/[. ]+$/g, "") || "download") + suffix;
+  }
+
+  function base64url(bytes) {
+    return root.btoa(String.fromCharCode(...bytes)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+  }
+  function bytesFromBase64url(text, stride) {
+    if (typeof text !== "string" || text.length > Math.ceil(stride * 4 / 3) || !dataPattern.test(text)) fail("badFileFrame");
+    let data;
+    try { data = Uint8Array.from(root.atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)); }
+    catch { fail("badFileFrame"); }
+    // Refuse alternate spellings with nonzero unused trailing bits.
+    if (base64url(data) !== text || data.length > stride) fail("badFileFrame");
+    return data;
+  }
+  const header = part => [prefix,part.transferId,part.index,part.total,part.stride,part.length,part.hash].join("|");
+  const pack = part => header(part) + "|" + part.crc + "|" + part.payload;
+
+  async function encodeFile(file, options = {}) {
+    const stride = options?.chunkBytes ?? defaultChunkBytes;
+    if (!chunkSizes.includes(stride)) fail("badChunkSize");
+    const input = file?.bytes;
+    const bytes = input instanceof Uint8Array ? input : input instanceof ArrayBuffer ? new Uint8Array(input) : null;
+    if (!bytes) fail("badFileInput");
+    if (bytes.byteLength > maxBytes) fail("fileTooLarge");
+    if (!root.crypto?.getRandomValues || !root.crypto?.subtle) fail("integrityUnavailable");
+    const filename = encoder.encode(safeFilename(file?.name));
+    // Two network-order bytes give the length of the UTF-8 filename, followed by the exact file bytes.
+    const packageBytes = new Uint8Array(2 + filename.length + bytes.length);
+    packageBytes[0] = filename.length >>> 8;
+    packageBytes[1] = filename.length & 0xff;
+    packageBytes.set(filename, 2);
+    packageBytes.set(bytes, 2 + filename.length);
+    const transferId = hex(root.crypto.getRandomValues(new Uint8Array(12)));
+    const hash = await digest(packageBytes);
+    const length = packageBytes.length;
+    const total = Math.ceil(length / stride);
+    return Array.from({length:total}, (_, index) => {
+      const payload = base64url(packageBytes.subarray(index * stride, (index + 1) * stride));
+      const part = {transferId,index,total,stride,length,hash,payload};
+      part.crc = crc32(header(part) + "|" + payload);
+      return pack(part);
+    });
+  }
+
+  function parseFrame(text) {
+    if (typeof text !== "string" || text.length > maxFrameChars) fail("badFileFrame");
+    const fields = text.split("|");
+    if (fields.length !== 9) fail("badFileFrame");
+    const [version,transferId,i,n,s,l,hash,crc,payload] = fields;
+    if (version !== prefix || !idPattern.test(transferId) || ![i,n,s,l].every(v => numberPattern.test(v)) ||
+        !hashPattern.test(hash) || !crcPattern.test(crc)) fail("badFileFrame");
+    const index = Number(i), total = Number(n), stride = Number(s), length = Number(l);
+    if (!chunkSizes.includes(stride) || length < 3 || length > maxEnvelope ||
+        total < 1 || total > maxParts || total !== Math.ceil(length / stride) || index >= total) fail("badFileFrame");
+    const bytes = bytesFromBase64url(payload, stride);
+    if (bytes.length !== Math.min(stride, length - index * stride)) fail("badFileFrame");
+    const out = {transferId,index,total,stride,length,hash,crc,payload};
+    if (crc32(header(out) + "|" + payload) !== crc) fail("fileFrameChecksum");
+    return Object.freeze(out);
+  }
+  function fromPart(part) {
+    if (typeof part === "string") return parseFrame(part);
+    if (!part || !["index","total","stride","length"].every(key => Number.isSafeInteger(part[key])) ||
+        !["transferId","hash","crc","payload"].every(key => typeof part[key] === "string")) fail("badFileParts");
+    if (part.payload.length > maxFrameChars || part.transferId.length > 24 || part.hash.length > 64 ||
+        part.crc.length > 8) fail("badFileParts");
+    return parseFrame(pack(part));
+  }
+
+  async function assemble(parts) {
+    if (!Array.isArray(parts) || !parts.length || parts.length > maxParts * 2) fail("badFileParts");
+    const first = fromPart(parts[0]);
+    const slots = new Map([[first.index, first.payload]]);
+    for (let i = 1; i < parts.length; i++) {
+      const part = fromPart(parts[i]);
+      if (!sameTransfer(first, part)) fail("mixedFileTransfer");
+      if (slots.has(part.index) && slots.get(part.index) !== part.payload) fail("conflictingFilePart");
+      slots.set(part.index, part.payload);
+    }
+    if (slots.size !== first.total) fail("missingFilePart");
+    const all = new Uint8Array(first.length);
+    for (let i = 0; i < first.total; i++) all.set(bytesFromBase64url(slots.get(i), first.stride), i * first.stride);
+    if (await digest(all) !== first.hash) fail("fileChecksum");
+    const nameLen = all[0] * 256 + all[1];
+    const size = all.length - 2 - nameLen;
+    if (nameLen < 1 || nameLen > maxNameBytes || size < 0 || size > maxBytes) fail("badFileEnvelope");
+    let name;
+    try { name = decoder.decode(all.subarray(2,2+nameLen)); } catch { fail("badFileEnvelope"); }
+    // Sanitize at the receiving boundary regardless of what the sender chose.
+    return {name:safeFilename(name), bytes:all.slice(2 + nameLen), size, transferId:first.transferId};
+  }
+  function sameTransfer(a,b) {
+    return a.transferId === b.transferId && a.hash === b.hash && a.total === b.total &&
+      a.stride === b.stride && a.length === b.length;
+  }
+
+  function draw(canvas, frame) {
+    parseFrame(frame);
+    if (!canvas || typeof canvas.getContext !== "function" || typeof root.qrcode !== "function") fail("qrRenderUnavailable");
+    const code = root.qrcode(0, "M");
+    code.addData(frame,"Byte");
+    code.make();
+    const modules = code.getModuleCount(), scale = 5, margin = 4;
+    const size = (modules + 2 * margin) * scale;
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) fail("qrRenderUnavailable");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0,0,size,size);
+    ctx.fillStyle = "#000";
+    for (let y = 0; y < modules; y++) {
+      for (let x = 0; x < modules; x++) if (code.isDark(y,x)) {
+        ctx.fillRect((x+margin)*scale,(y+margin)*scale,scale,scale);
+      }
+    }
+  }
+  function scan(imageData) {
+    if (!imageData || typeof root.jsQR !== "function") return null;
+    const {data,width,height} = imageData;
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 21 || height < 21 ||
+        width * height > maxImagePixels || !(data instanceof Uint8ClampedArray) || data.length !== width * height * 4) return null;
+    try {
+      const match = root.jsQR(data,width,height,{inversionAttempts:"dontInvert"});
+      if (!match || typeof match.data !== "string" || !match.data.startsWith(prefix+"|")) return null;
+      parseFrame(match.data);
+      return match.data;
+    } catch { return null; }
+  }
+  const limits = Object.freeze({maxBytes,maxNameBytes,maxParts,chunkSizes,defaultChunkBytes,maxFrameChars,maxImagePixels});
+  const api = Object.freeze({encodeFile,parseFrame,assemble,sameTransfer,safeFilename,draw,scan,limits});
+  root.GrabbyFileOptical = api;
+  if (typeof module === "object" && module.exports) module.exports = api;
+})(globalThis);
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const q=globalThis.GrabbyFileOptical;
+  const cap=2*1024*1024;
+  const L={
+    en:{
+      title:"Grabby Go · File transfer",civic:"Grabby Go · Civic demo",unavailable:"QR support is unavailable in this browser.",choose:"Choose a file to start.",
+      large:"This file exceeds the 2 MiB limit.",chosen:(n,s)=>n+" · "+s,preparing:"Preparing the QR frames…",sendError:"Could not prepare the file as QR frames.",
+      show:(n,s)=>"Showing "+n+" QR frames. Repeats until paused. File size: "+s+".",paused:"QR playback paused.",frame:(i,n,at,total)=>"Frame "+i+" / "+n+" · loop position "+at+" / "+total,estimate:(n)=>"One loop at this setting: about "+n+" (not a transfer estimate).",
+      selectError:"Enter available frame numbers, for example 1, 4–7.",idle:"Waiting for a Grabby Go file QR.",cameraDenied:"Camera unavailable. Allow access or use Read QR image. If a local HTML file is blocked, open the prepared HTTPS app.",
+      cameraRunning:"Camera on. Aim it at the sender’s screen.",cameraStopped:"Camera stopped. Received frames remain here.",noImage:"No valid Grabby Go file QR found in the selected image.",
+      wrongTransfer:"This is a different transfer. Finish the current one or reset the receiver.",badFrame:"Frame rejected. Keep scanning for a clean repeat.",rx:(n,t)=>n+" / "+t+" frames received.",
+      missing:(n,items)=>"Missing "+n+" · "+items,checking:"All frames received. Checking file integrity…",verifyError:"The file did not pass the integrity check. Restart scanning; nothing was saved.",
+      done:"File verified. Select Save file to download it.",saved:"Download requested. Grabby Go did not open the file.",confirm:"Clear this transfer and the received frames?"
+    },
+    "pt-BR":{
+      title:"Grabby Go · Transferir arquivos",civic:"Grabby Go · Demonstração cívica",unavailable:"Os QR não estão disponíveis neste navegador.",choose:"Escolha um arquivo para começar.",
+      large:"Este arquivo ultrapassa o limite de 2 MiB.",chosen:(n,s)=>n+" · "+s,preparing:"Preparando os quadros QR…",sendError:"Não foi possível preparar os QR do arquivo.",
+      show:(n,s)=>"Exibindo "+n+" quadros QR. Eles se repetem até você pausar. Tamanho do arquivo: "+s+".",paused:"Reprodução dos QR pausada.",frame:(i,n,at,total)=>"Quadro "+i+" / "+n+" · posição na sequência "+at+" / "+total,estimate:(n)=>"Uma repetição neste ajuste: cerca de "+n+" (não é o tempo de transferência).",
+      selectError:"Digite números de quadros disponíveis, por exemplo: 1, 4–7.",idle:"Aguardando um QR de arquivo do Grabby Go.",cameraDenied:"Câmera indisponível. Permita o acesso ou use Ler imagem de QR. Se o HTML local estiver bloqueado, abra o app HTTPS preparado.",
+      cameraRunning:"Câmera ligada. Aponte para a tela emissora.",cameraStopped:"Câmera desligada. Os quadros recebidos continuam aqui.",noImage:"Nenhum QR de arquivo válido do Grabby Go apareceu na imagem selecionada.",
+      wrongTransfer:"Este é outro envio. Conclua o atual ou limpe o receptor.",badFrame:"Quadro rejeitado. Continue lendo até chegar uma repetição válida.",rx:(n,t)=>n+" / "+t+" quadros recebidos.",
+      missing:(n,items)=>"Faltam "+n+" · "+items,checking:"Todos os quadros chegaram. Conferindo a integridade…",verifyError:"O arquivo falhou na verificação de integridade. Recomece a leitura. Nada foi salvo.",
+      done:"Arquivo verificado. Selecione Salvar arquivo para baixá-lo.",saved:"Download solicitado. O Grabby Go não abriu o arquivo.",confirm:"Limpar este envio e os quadros já recebidos?"
+    }
+  };
+  const lang=()=>$("language").value==="pt-BR"?"pt-BR":"en";
+  const t=(key,...parts)=>typeof L[lang()][key]==="function"?L[lang()][key](...parts):L[lang()][key];
+  const status={};
+  function text(which,key,...params){
+    status[which]={key,params};$("file-"+which+"-status").textContent=t(key,...params);
+  }
+  function size(n){
+    const f=new Intl.NumberFormat(lang(),{maximumFractionDigits:1});
+    return (n<1024?f.format(n)+" B":n<1024*1024?f.format(n/1024)+" KiB":f.format(n/(1024*1024))+" MiB");
+  }
+  let chosen=null, pendingSend=false, sendEpoch=0, frames=[], order=[], position=0, playTimer=null;
+  const delay=()=>Number($("file-rate").value)||420;
+  function controls(){
+    $("file-show").disabled=!q||!chosen||chosen.size>cap||pendingSend;
+    $("file-pause").disabled=!frames.length||playTimer===null;
+    $("file-resume").disabled=!frames.length||playTimer!==null;
+  }
+  function stopPlayback(show=false){
+    if(playTimer!==null)clearInterval(playTimer);
+    playTimer=null;
+    if(show&&frames.length)text("send","paused");
+    controls();
+  }
+  function draw(){
+    if(!frames.length||!order.length)return false;
+    const i=order[position];
+    try{q.draw($("file-qr"),frames[i]);}
+    catch{stopPlayback();text("send","sendError");return false;}
+    $("file-frame").textContent=t("frame",i+1,frames.length,position+1,order.length);
+    $("file-jump").placeholder=String(i+1);
+    const seconds=Math.ceil(order.length*delay()/1000), minutes=Math.floor(seconds/60);
+    $("file-loop-estimate").textContent=t("estimate",minutes?minutes+" min "+(seconds%60)+" s":seconds+" s");
+    return true;
+  }
+  function play(){
+    if(!frames.length||!order.length)return;
+    stopPlayback();
+    if(!draw())return;
+    playTimer=setInterval(()=>{position=(position+1)%order.length;draw();},delay());
+    text("send","show",frames.length,size(chosen?.size??0));
+    controls();
+  }
+  function resetPlayback(){
+    sendEpoch++;pendingSend=false;stopPlayback();frames=[];order=[];position=0;
+    $("file-qr-box").hidden=true;$("file-frame").textContent="";$("file-loop-estimate").textContent="";$("file-repeat-list").value="";
+    controls();
+  }
+  function pickText(){
+    $("file-choice").textContent=chosen?t("chosen",chosen.name,size(chosen.size)):t("choose");
+  }
+  $("file-source").addEventListener("change",()=>{
+    chosen=$("file-source").files?.[0]??null;resetPlayback();pickText();
+    if(!q)text("send","unavailable");
+    else if(chosen&&chosen.size>cap)text("send","large");
+    else {$("file-send-status").textContent="";delete status.send;}
+  });
+  $("file-show").addEventListener("click",async()=>{
+    if(!q||!chosen||pendingSend)return;
+    if(chosen.size>cap){text("send","large");return;}
+    resetPlayback();
+    const at=++sendEpoch, selected=chosen;
+    pendingSend=true;controls();text("send","preparing");
+    try{
+      const bytes=new Uint8Array(await selected.arrayBuffer());
+      const encoded=await q.encodeFile({name:selected.name,bytes},{chunkBytes:384});
+      if(at!==sendEpoch)return;
+      if(!Array.isArray(encoded)||!encoded.length)throw new Error("empty sequence");
+      frames=encoded;order=Array.from({length:frames.length},(_,i)=>i);position=0;
+      $("file-qr-box").hidden=false;$("file-jump").max=String(frames.length);
+      play();
+    }catch{if(at===sendEpoch)text("send","sendError");}
+    finally{if(at===sendEpoch){pendingSend=false;controls();}}
+  });
+  $("file-pause").addEventListener("click",()=>stopPlayback(true));
+  $("file-resume").addEventListener("click",play);
+  $("file-rate").addEventListener("change",()=>{if(playTimer!==null)play();else if(frames.length)draw();});
+  function subset(s){
+    const result=new Set();
+    if(!s.trim())return [];
+    for(const part of s.split(",")){
+      const r=/^\s*(\d{1,6})(?:\s*[-–]\s*(\d{1,6}))?\s*$/.exec(part);
+      if(!r)return [];
+      const start=Number(r[1]),end=Number(r[2]??r[1]);
+      if(start<1||end<start||end>frames.length)return [];
+      for(let n=start;n<=end;n++)result.add(n-1);
+    }
+    return [...result];
+  }
+  $("file-jump-go").addEventListener("click",()=>{
+    const target=Number($("file-jump").value)-1;
+    if(!Number.isInteger(target)||target<0||target>=frames.length){text("send","selectError");return;}
+    stopPlayback(true);
+    if(!order.includes(target))order=Array.from({length:frames.length},(_,i)=>i);
+    position=order.indexOf(target);draw();
+  });
+  $("file-repeat").addEventListener("click",()=>{
+    const next=subset($("file-repeat-list").value);
+    if(!next.length){text("send","selectError");return;}
+    order=next;position=0;play();
+  });
+  $("file-repeat-all").addEventListener("click",()=>{
+    order=Array.from({length:frames.length},(_,i)=>i);position=0;play();
+  });
+
+  let incoming=null, completed=null, rxEpoch=0, verifying=false, camera=null, cameraEpoch=0, scanTimer=null;
+  function ranges(){
+    if(!incoming||completed)return "";
+    const ranges=[];
+    const positions=incoming.parts;
+    let i=0;
+    while(i<incoming.total&&ranges.length<12){
+      if(positions.has(i)){i++;continue;}
+      const start=i;while(i<incoming.total&&!positions.has(i))i++;
+      ranges.push(start+1===i?String(i):(start+1)+"–"+i);
+    }
+    return ranges.join(", ")+(i<incoming.total?" …":"");
+  }
+  function showReceive(){
+    $("file-progress").max=incoming?.total??1;
+    $("file-progress").value=incoming?.parts.size??0;
+    const left=incoming?incoming.total-incoming.parts.size:0;
+    $("file-missing").textContent=left?t("missing",left,ranges()):"";
+    $("file-result").textContent=completed?t("chosen",completed.name,size(completed.bytes.byteLength)):"";
+    $("file-save").disabled=!completed;
+    $("file-reset").disabled=!incoming&&!completed;
+    $("file-camera").disabled=!q||Boolean(camera)||Boolean(completed);
+    $("file-stop-camera").disabled=!camera;
+    $("file-images-button").disabled=!q||Boolean(completed);
+  }
+  function resetReceive(ask=true){
+    if(ask&&(incoming||completed)&&!confirm(t("confirm")))return;
+    rxEpoch++;incoming=null;completed=null;verifying=false;
+    showReceive();text("receive",q?"idle":"unavailable");
+  }
+  function stopCamera(show=false){
+    cameraEpoch++;clearInterval(scanTimer);scanTimer=null;
+    if(camera){for(const track of camera.getTracks())track.stop();camera=null;}
+    $("file-camera-preview").srcObject=null;$("file-camera-preview").hidden=true;
+    showReceive();if(show)text("receive","cameraStopped");
+  }
+  function identity(p){return [p.transferId,p.hash,p.stride,p.length,p.total].join("|");}
+  async function receive(frame){
+    if(!q||!frame||completed||verifying)return false;
+    let p;
+    try{p=q.parseFrame(frame);}catch{text("receive","badFrame");return false;}
+    const sig=identity(p);
+    if(!incoming)incoming={sig,total:p.total,parts:new Map()};
+    if(sig!==incoming.sig){text("receive","wrongTransfer");return false;}
+    if(incoming.parts.has(p.index)){
+      if(incoming.parts.get(p.index)!==frame)text("receive","badFrame");
+      return true;
+    }
+    incoming.parts.set(p.index,frame);showReceive();
+    if(incoming.parts.size!==incoming.total){
+      text("receive","rx",incoming.parts.size,incoming.total);
+      return true;
+    }
+    const at=rxEpoch, expected=incoming;
+    verifying=true;text("receive","checking");
+    try{
+      const result=await q.assemble([...expected.parts.values()]);
+      if(at!==rxEpoch)return false;
+      if(!result||!(result.bytes instanceof Uint8Array)||result.bytes.byteLength>cap||typeof result.name!=="string"||!result.name)throw new Error("invalid completion");
+      completed=result;
+      expected.parts.clear();
+      // Retain the verified frame count, but discard the encoded QR strings.
+      incoming={...expected,parts:{size:expected.total}};
+      stopCamera();showReceive();text("receive","done");
+      return true;
+    }catch{
+      if(at===rxEpoch){incoming=null;showReceive();text("receive","verifyError");}
+      return false;
+    }finally{if(at===rxEpoch)verifying=false;}
+  }
+  function capture(source,w,h){
+    if(!q||!w||!h)return null;
+    const canvas=$("file-capture"),scale=Math.min(1,1280/Math.max(w,h));
+    canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+    if(!ctx)return null;
+    ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    return q.scan(ctx.getImageData(0,0,canvas.width,canvas.height));
+  }
+  $("file-camera").addEventListener("click",async()=>{
+    if(!q||completed)return;
+    stopCamera();
+    const at=++cameraEpoch;
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"}}});
+      if(at!==cameraEpoch){stream.getTracks().forEach(track=>track.stop());return;}
+      const video=$("file-camera-preview");camera=stream;video.srcObject=stream;video.hidden=false;showReceive();
+      await video.play();
+      if(at!==cameraEpoch)return;
+      scanTimer=setInterval(()=>{try{const frame=capture(video,video.videoWidth,video.videoHeight);if(frame)receive(frame);}catch{}},150);
+      text("receive","cameraRunning");
+    }catch{if(at===cameraEpoch){stopCamera();text("receive","cameraDenied");}}
+  });
+  $("file-stop-camera").addEventListener("click",()=>stopCamera(true));
+  $("file-reset").addEventListener("click",()=>resetReceive(true));
+  $("file-images-button").addEventListener("click",()=>$("file-images").click());
+  $("file-images").addEventListener("change",async()=>{
+    const selected=Array.from($("file-images").files??[]);$("file-images").value="";
+    if(!q||completed)return;
+    let found=false;
+    const at=rxEpoch;
+    for(const f of selected){
+      if(at!==rxEpoch||completed)break;
+      if(f.size>16*1024*1024)continue;
+      let bitmap=null;
+      try{
+        bitmap=await createImageBitmap(f);
+        if(at!==rxEpoch||completed)break;
+        const frame=capture(bitmap,bitmap.width,bitmap.height);
+        if(frame){found=true;await receive(frame);}
+      }catch{}finally{bitmap?.close();}
+    }
+    if(!found&&at===rxEpoch&&!completed)text("receive","noImage");
+  });
+  $("file-save").addEventListener("click",()=>{
+    if(!completed)return;
+    // Never use the file type to render or navigate. The user chooses when to save.
+    const url=URL.createObjectURL(new Blob([completed.bytes],{type:"application/octet-stream"}));
+    const a=document.createElement("a");
+    a.href=url;a.download=completed.name;a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),15000);
+    text("receive","saved");
+  });
+  function title(){document.title=t($("file-view").hidden?"civic":"title");}
+  function view(mode){
+    const civic=mode==="civic";
+    $("file-view").hidden=civic;$("civic-view").hidden=!civic;
+    $("file-tab").setAttribute("aria-pressed",String(!civic));
+    $("civic-tab").setAttribute("aria-pressed",String(civic));
+    if(civic){stopCamera();if(pendingSend)resetPlayback();else if(playTimer!==null)stopPlayback(true);}
+    else {$("stop-camera").click();$("pause").click();}
+    title();
+  }
+  $("file-tab").addEventListener("click",()=>view("file"));
+  $("civic-tab").addEventListener("click",()=>view("civic"));
+  $("language").addEventListener("change",()=>{
+    title();pickText();showReceive();if(frames.length)draw();
+    for(const [which,data] of Object.entries(status))text(which,data.key,...data.params);
+  });
+  addEventListener("pagehide",()=>{stopPlayback();stopCamera();});
+  pickText();controls();showReceive();text("receive",q?"idle":"unavailable");
+  if(!q)text("send","unavailable");
+  title();
 })();
 
 </script>

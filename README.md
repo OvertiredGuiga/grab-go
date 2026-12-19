@@ -2,31 +2,24 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
-An offline prototype for collecting and reviewing pedestrian observations. The fictional public route runs from Praça de Desembarque do Aeroporto Municipal de Vila Ipê to Escola Municipal Horizonte. It covers a public crossing, an avenue sidewalk and the crossing in front of the school. It is not a safety certification or a report about a real location.
+Send a file from one device's screen to another device's camera using animated QR codes. Grabby Go transports the **file bytes**, not a link, and does not need to understand the file format. A PDF, image, ZIP, text or another type works within the **2 MiB** limit. Start with **10–20 KiB**: a large file can take a long time because every missing frame has to be read.
 
-## Try it
+**[Open Grabby Go](https://overtiredguiga.github.io/grab-go/)** · [Releases and standalone HTML](https://github.com/OvertiredGuiga/grab-go/releases)
 
-**[Open Grabby Go](https://overtiredguiga.github.io/grab-go/)** · [Downloadable files and sample QR codes](https://github.com/OvertiredGuiga/grab-go/releases)
+## Send and receive
 
-Open the HTTPS page once with internet on both devices. Wait for **Ready offline on this browser**. Then reopen without internet in the same browser. If you add the app to the home screen, open that shortcut while still online and wait for the same confirmation there. No terminal, Python or app-store installation is required. The phone shows the QR; only the receiving laptop needs camera permission. The camera-less synthetic demo is available in the coordinator view.
+1. Open the app once while online on both devices and wait for **Ready offline on this browser**. Reopen in that same browser or shortcut after going offline. If you install a shortcut, prepare that shortcut once while online too.
+2. On the sending device choose the file, then start the QR sequence. On the receiving device open Grabby Go, allow access to a compatible camera and point it at the screen. Grabby Go reads the QR codes; no separate reader is needed.
+3. Follow the receiver's progress. Repeat missing frames when needed. After the integrity check passes, click **Save file**. The bytes are saved unchanged. Unsafe filename characters may be cleaned; Grabby Go does not open the received file.
 
-After preparing offline use, select **Keep available offline** if you want to ask the browser for protection against automatic cleanup. The browser decides whether to grant it. This is optional and separate from **Ready offline on this browser**.
+If a device has no camera, the receiver can import existing QR frame images, but you still need a separate way to get those images onto that device. The **Civic demo** remains available in its own mode. Its JSON is specific to the fictional pedestrian-observation demo, not a requirement for transferring files.
 
-On the phone, use **Synthetic test batch → Load sample on sender → Start QR sequence**. On the laptop, use **Coordinator laptop → Start camera**. The coordinator’s **Load synthetic demo** reproduces the sequence without a physical camera. The manual fallback uses the individual batch JSON files in `fixtures/`.
+## Offline storage and privacy
 
-1. Send sample batches **A, B, A again, then C**. Stop one reading before it finishes, confirm no partial import, then resume reading.
-2. A replay of A must create no records. The final report should show **3 batches, 12 observations and 1 conflict**.
-3. The conflict in the morning at P1 is two independent crossing observations, one `good` and one `issue`. Keep both, flag them for human review and export the CSV.
-4. A missing observation and `not_observed` do not mean the route was fine. Evidence codes are fictional; no names, photos, personal addresses or GPS locations are collected.
+**Keep available offline** optionally asks the browser to protect local site storage against automatic cleanup. The web app never requests it automatically. It does not prevent the user from clearing site data. Generic file sessions stay in memory rather than in saved civic records. The camera frames and transferred bytes are not sent to the internet. A third party who can see the screen can also capture the codes. The integrity check detects altered bytes; it does not authenticate the sender.
 
-The same-machine demo and image/file import are useful test paths. Neither proves a live transfer between physical devices. The optical channel is not confidential by itself. A successful read does not authenticate the sender.
+Automated tests verified PDF, image, ZIP, JSON, text and binary copies byte for byte and generated/read QR images. Physical camera speed and compatibility have not been verified. [Vendor notices](vendor/THIRD_PARTY_NOTICES.md) apply to the included libraries; the project code does not yet declare a separate reuse license.
 
-## Next test
+## Development
 
-[Decimen](https://github.com/bashalarmistalt/decimen-optical-transfer) already transfers arbitrary files optically, while [KoboToolbox](https://support.kobotoolbox.org/data-collection-tools.html) already collects forms offline. This demo targets the handoff: merge structured reports locally and make conflicts visible. Before treating it as a [Codex for Open Source](https://developers.openai.com/community/codex-for-oss) candidate, run a real pilot and collect evidence of use and active maintenance. A functioning prototype is not proof of eligibility or selection.
-
-## Local storage and licensing
-
-The browser can retain draft records, accepted batches, and decoded parts of unfinished batches. Optional protection does not upload or back up data and does not prevent manual clearing of site data. Save exported JSON batches for recovery; CSV is for reporting. Camera images are not uploaded or saved by the app.
-
-The original project code does not yet have a stated reuse license. The bundled libraries retain their own licenses and notices; see [Third-party notices](vendor/THIRD_PARTY_NOTICES.md).
+The [file-transfer sources](src/file-transfer/) add this mode to the PWA and standalone builds. For a reproducible input, use the previous Pages docs at commit `49d44ac1e6a988c6c1b8b6e7c76b32b01c64de92` and the standalone `Grabby-Go.html` from [v0.1.1](https://github.com/OvertiredGuiga/grab-go/releases/tag/v0.1.1). See `src/file-transfer/build_file_transfer.py --help`. In a checkout with Node.js: `GRABBY_VENDOR_DIR=../../vendor node --test src/file-transfer/test-codec.cjs`.

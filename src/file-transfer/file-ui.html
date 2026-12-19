@@ -1,0 +1,64 @@
+<nav class="tabs grabby-modes" aria-label="Grabby Go">
+<button type="button" id="file-tab" aria-pressed="true"><span class="standalone-en">File transfer</span><span class="standalone-pt">Transferir arquivos</span></button>
+<button type="button" id="civic-tab" aria-pressed="false"><span class="standalone-en">Civic demo</span><span class="standalone-pt">Demonstração cívica</span></button>
+</nav>
+<div id="file-view">
+<section class="hero" aria-labelledby="file-heading">
+<p class="eyebrow"><span class="standalone-en">SCREEN TO CAMERA</span><span class="standalone-pt">DA TELA PARA A CÂMERA</span></p>
+<h1 id="file-heading"><span class="standalone-en">Transfer files by QR</span><span class="standalone-pt">Transfira arquivos por QR</span></h1>
+<p class="standalone-en">Send a PDF, photo, document or any other file up to 2 MiB. The QR sequence carries the file bytes, not a link. No upload, Wi-Fi, Bluetooth or cable is used for the transfer.</p>
+<p class="standalone-pt">Envie um PDF, foto, documento ou qualquer outro arquivo de até 2 MiB. A sequência de QR leva os próprios dados, não um link. A transferência não usa upload, Wi-Fi, Bluetooth nem cabo.</p>
+<p class="caveat standalone-en">Try a 10–20 KiB file first and keep the screen and camera steady. Large files can take many minutes. The displayed loop estimate is not a transfer-time guarantee. This is not encryption: another camera with a view of the screen can copy the QR sequence.</p>
+<p class="caveat standalone-pt">Teste primeiro com um arquivo de 10 a 20 KiB e mantenha a tela e a câmera firmes. Arquivos grandes podem demorar muitos minutos. A estimativa de uma repetição não garante o tempo de transferência. Não há criptografia: outra câmera com visão da tela pode copiar a sequência de QR.</p>
+</section>
+<div class="grabby-transfer">
+<section id="file-send-card" class="card" aria-label="Send a file / Enviar arquivo">
+<h2><span class="standalone-en">Send a file</span><span class="standalone-pt">Enviar arquivo</span></h2>
+<label><span class="standalone-en">Choose any file</span><span class="standalone-pt">Escolha qualquer arquivo</span><input type="file" id="file-source"></label>
+<p id="file-choice" class="status"></p>
+<div class="actions">
+<button type="button" class="accent" id="file-show" disabled><span class="standalone-en">Show QR</span><span class="standalone-pt">Mostrar QR</span></button>
+<button type="button" id="file-pause" disabled><span class="standalone-en">Pause</span><span class="standalone-pt">Pausar</span></button>
+<button type="button" id="file-resume" disabled><span class="standalone-en">Resume</span><span class="standalone-pt">Retomar</span></button>
+</div>
+<p id="file-send-status" class="status" role="status"></p>
+<section id="file-qr-box" hidden>
+<canvas id="file-qr" role="img" aria-label="File data QR / QR com dados do arquivo"></canvas>
+<p id="file-frame" class="status"></p>
+<p id="file-loop-estimate" class="status"></p>
+<details class="file-advanced">
+<summary><span class="standalone-en">Playback and missing frames</span><span class="standalone-pt">Reprodução e quadros faltantes</span></summary>
+<div class="grid">
+<label><span class="standalone-en">Playback interval</span><span class="standalone-pt">Intervalo entre quadros</span><select id="file-rate"><option value="700">700 ms</option><option value="420" selected>420 ms</option><option value="260">260 ms</option><option value="180">180 ms</option></select></label>
+<label><span class="standalone-en">Jump to frame</span><span class="standalone-pt">Ir para o quadro</span><input type="number" id="file-jump" min="1" step="1"></label>
+</div>
+<button type="button" id="file-jump-go"><span class="standalone-en">Go to frame</span><span class="standalone-pt">Ir para o quadro</span></button>
+<label><span class="standalone-en">Repeat missing frames, e.g. 1, 4–7</span><span class="standalone-pt">Repetir quadros faltantes, ex.: 1, 4–7</span><input type="text" id="file-repeat-list" maxlength="512" autocomplete="off" spellcheck="false" placeholder="1, 4-7"></label>
+<button type="button" id="file-repeat"><span class="standalone-en">Repeat selection</span><span class="standalone-pt">Repetir seleção</span></button>
+<button type="button" id="file-repeat-all"><span class="standalone-en">Repeat all frames</span><span class="standalone-pt">Repetir todos</span></button>
+</details>
+</section>
+</section>
+<section id="file-receive-card" class="card" aria-label="Receive a file / Receber arquivo">
+<h2><span class="standalone-en">Receive a file</span><span class="standalone-pt">Receber arquivo</span></h2>
+<p class="caveat standalone-en">Point the camera at the sender’s screen. Missed frames can arrive on the next loop. Keep this page open until you save the verified file.</p>
+<p class="caveat standalone-pt">Aponte a câmera para a tela emissora. Os quadros faltantes podem chegar na próxima repetição. Mantenha esta página aberta até salvar o arquivo verificado.</p>
+<div class="actions">
+<button type="button" class="accent" id="file-camera"><span class="standalone-en">Start camera</span><span class="standalone-pt">Iniciar câmera</span></button>
+<button type="button" id="file-stop-camera" disabled><span class="standalone-en">Stop camera</span><span class="standalone-pt">Parar câmera</span></button>
+<button type="button" id="file-images-button"><span class="standalone-en">Read QR image</span><span class="standalone-pt">Ler imagem de QR</span></button>
+<input type="file" id="file-images" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<button type="button" id="file-reset" disabled><span class="standalone-en">Reset receiver</span><span class="standalone-pt">Limpar receptor</span></button>
+</div>
+<video id="file-camera-preview" playsinline muted hidden aria-label="QR camera / Câmera QR"></video>
+<canvas id="file-capture" hidden></canvas>
+<progress id="file-progress" max="1" value="0" aria-label="Frames received / Quadros recebidos"></progress>
+<p id="file-receive-status" class="status" role="status"></p>
+<p id="file-missing" class="status"></p>
+<p id="file-result" class="status"></p>
+<button type="button" id="file-save" class="accent" disabled><span class="standalone-en">Save file</span><span class="standalone-pt">Salvar arquivo</span></button>
+<p class="caveat standalone-en">Grabby Go checks whether the bytes arrived intact, but does not verify who sent them or whether the file is safe. It never opens the received file automatically.</p>
+<p class="caveat standalone-pt">O Grabby Go confere se os dados chegaram íntegros, mas não verifica quem enviou nem se o arquivo é seguro. O app nunca abre o arquivo recebido automaticamente.</p>
+</section>
+</div>
+</div>
