@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- Standalone packaging of Grab Go at 92fcf07f06e9990cbbbd78d006d896fb9b80562d. -->
+<!-- Standalone packaging of Grabby Go at 92fcf07f06e9990cbbbd78d006d896fb9b80562d. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6NTOYl/nyjBPnCQ/2yA6rBqaMSP+w8ujJCDyOy603is=' 'sha256-J1E8xk8nV+mEwB+fTL3Gjksy0mCVDb7/Vo8LtRX2MK0=' 'sha256-9gvUoLRQeHs8aGHzHaBBJBsDbqqk/z+PHf3h0F7KRUw=' 'sha256-LSHSIo1gW8waibBnlworn7Y9sWq4/HmtFo/z4dNiefo=' 'sha256-h36bX0m7KljYdfVqbYY+7rkfQc6WkduK7j1CzQJn5pM=' 'sha256-CSZHJhXvzXLZTfziGZ1B+BVCfRbSsv9dtCZIg10ZsFw=' 'sha256-eL7voOFzLwyckry7wUascHJ/NBlvXk3GMrqu1oBfiRE='; style-src 'sha256-2T39v+KOG7oQfQLaPFmMKz3fAj4YDuEQtSfUSLTGQ5Y='; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; font-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Grab Go · Route evidence</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6NTOYl/nyjBPnCQ/2yA6rBqaMSP+w8ujJCDyOy603is=' 'sha256-J1E8xk8nV+mEwB+fTL3Gjksy0mCVDb7/Vo8LtRX2MK0=' 'sha256-9gvUoLRQeHs8aGHzHaBBJBsDbqqk/z+PHf3h0F7KRUw=' 'sha256-LSHSIo1gW8waibBnlworn7Y9sWq4/HmtFo/z4dNiefo=' 'sha256-h36bX0m7KljYdfVqbYY+7rkfQc6WkduK7j1CzQJn5pM=' 'sha256-aUKmGc5VwkamP4eGm8RWL5cVytUuIc8sEWhCIEchWqU=' 'sha256-eZottgzvcINKO1+xVAU30EnxaqM7XwdmCiJDFETk7RI=' 'sha256-1r+eYMZVQcBYj93sBJJ9gsVx/kI3ITR3X2akc/XUgxA='; style-src 'sha256-y0c2fz8IVJFyQ6kaoqDYPGFs/q6ZoBSkdq0zQ/vFaAI='; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; font-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Grabby Go · Route evidence</title>
 <style>
 :root{background:#f1f5f1;color:#1b2e29;font:16px/1.52 system-ui,sans-serif;--accent:#18675b;--ink:#1b2e29;--line:#c3d4cd;--soft:#405951}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0} header,main{width:min(1100px,100%);margin:auto;padding:15px clamp(12px,3vw,24px)}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.brand{font-weight:850;letter-spacing:.08em;color:var(--accent)}.brand span{margin-left:7px;color:var(--soft);font-size:.68rem}
@@ -19,6 +19,8 @@ label{font-weight:650;display:block;font-size:.83rem} .grid{display:grid;grid-te
 .standalone-info pre { overflow:auto; max-height:38vh; white-space:pre-wrap; overflow-wrap:anywhere; }
 html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none; }
 
+
+.offline-protection{margin-top:8px;padding-top:9px;border-top:1px solid #bed3c9}.offline-protection .caveat{margin-top:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -27,7 +29,7 @@ html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none
 </head>
 <body>
 <header>
-  <div class="brand">Grab Go <span data-t="fiction">FICTIONAL DEMO</span></div>
+  <div class="brand">Grabby Go <span data-t="fiction">FICTIONAL DEMO</span></div>
   <label><span data-t="language">Language</span> <select id="language"><option value="en">English</option><option value="pt-BR">Português (Brasil)</option></select></label>
 </header>
 <main>
@@ -38,9 +40,14 @@ html[lang="en"] .standalone-pt, html[lang="pt-BR"] .standalone-en { display:none
   <p class="caveat" data-t="scope">Fictitious public streets only. No airport or school interiors, personal information, photos, GPS, or access-control details. This does not establish accessibility compliance.</p>
 
 <p id="offline-status" class="status" data-state="pending" role="status"><strong class="standalone-en" id="offline-en">Preparing offline use…</strong><strong class="standalone-pt" id="offline-pt">Preparando o uso offline…</strong></p>
-<button type="button" id="pwa-install" hidden><span class="standalone-en">Install Grab Go</span><span class="standalone-pt">Instalar Grab Go</span></button>
+<button type="button" id="pwa-install" hidden><span class="standalone-en">Install Grabby Go</span><span class="standalone-pt">Instalar Grabby Go</span></button>
 <p class="caveat standalone-en">Open once online and wait for the offline check. Install from your browser menu or bookmark this page. If installed, open the icon once while online and check the status there too.</p>
 <p class="caveat standalone-pt">Abra uma vez com internet e aguarde a confirmação. Instale pelo menu do navegador ou salve a página nos favoritos. Se instalar, abra o ícone uma vez com internet e verifique o status nessa janela também.</p>
+<div id="offline-protection" class="offline-protection" role="group" aria-label="Storage protection / Proteção do armazenamento">
+  <button id="offline-persist" type="button" disabled aria-describedby="offline-persist-note"><span class="standalone-en">Keep available offline</span><span class="standalone-pt" lang="pt-BR">Manter disponível offline</span></button>
+  <p id="offline-persist-status" class="status" role="status" data-state="checking"><span class="standalone-en" id="offline-persist-en">Checking storage protection…</span><span class="standalone-pt" id="offline-persist-pt" lang="pt-BR">Verificando a proteção do armazenamento…</span></p>
+  <p id="offline-persist-note" class="caveat"><span class="standalone-en">Optional: asks this browser to keep this site’s storage from being automatically cleared. It does not download the app, change the offline-ready status, or protect against manually clearing site data. Export records you need to keep.</span><span class="standalone-pt" lang="pt-BR">Opcional: pede ao navegador que preserve o armazenamento deste site contra limpeza automática. Não baixa o app, não altera a confirmação de uso offline nem protege contra a limpeza manual dos dados do site. Exporte os registros que quiser guardar.</span></p>
+</div>
 </section>
 <ol class="points" aria-label="Route points">
   <li><strong>P1</strong><span data-t="p1">Public crossing after the arrival square</span></li>
@@ -13349,14 +13356,14 @@ globalThis.CivicFixture = {
   function translate(){
     lang=$("language").value==="pt-BR"?"pt-BR":"en";
     document.documentElement.lang=lang;
-    document.title="Grab Go · "+$("page-title").textContent;
+    document.title="Grabby Go · "+$("page-title").textContent;
     for(const el of document.querySelectorAll("[data-t]")) {
       const k=el.dataset.t;
       if(dict[lang][k] || dict.en[k])el.textContent=t(k);
       else if(!el.dataset.english)el.dataset.english=el.textContent;
       if(lang==="en"&&!dict.en[k]&&el.dataset.english)el.textContent=el.dataset.english;
     }
-    document.title="Grab Go · "+$("page-title").textContent;
+    document.title="Grabby Go · "+$("page-title").textContent;
     for(const [which,n] of Object.entries(notices))message(which,n.key,n.bad,...n.params);
     renderDraft();renderDesk();renderFrame();renderTrace();
   }
@@ -13541,7 +13548,7 @@ globalThis.CivicFixture = {
 <script>
 (() => {
   "use strict";
-  const expected="5497ebcf62d44c57";
+  const expected="c919daa6afdaf192";
   const status=document.getElementById("offline-status");
   const en=document.getElementById("offline-en");
   const pt=document.getElementById("offline-pt");
@@ -13603,6 +13610,62 @@ globalThis.CivicFixture = {
     }catch{
       if(!sw.controller||!await verify())show("unavailable");
     }
+  })();
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const button=document.getElementById("offline-persist");
+  const status=document.getElementById("offline-persist-status");
+  const en=document.getElementById("offline-persist-en");
+  const pt=document.getElementById("offline-persist-pt");
+  const copy={
+    checking:["Checking storage protection…","Verificando a proteção do armazenamento…"],
+    "not-protected":["Extra storage protection is off.","A proteção extra do armazenamento está desativada."],
+    requesting:["Requesting storage protection…","Solicitando proteção do armazenamento…"],
+    granted:["Storage protection is on in this browser.","A proteção do armazenamento está ativa neste navegador."],
+    declined:["This browser did not grant storage protection.","O navegador não concedeu proteção extra ao armazenamento."],
+    unsupported:["This browser does not offer extra storage protection.","Este navegador não oferece proteção extra ao armazenamento."],
+    "status-unavailable":["This browser cannot report the current protection status.","Este navegador não informa o estado atual da proteção."],
+    error:["Could not check or request storage protection.","Não foi possível verificar ou solicitar proteção ao armazenamento."]
+  };
+  let storage=null, canRequest=false, attempt=0, inFlight=false, granted=false;
+  function show(state){
+    status.dataset.state=state;
+    [en.textContent,pt.textContent]=copy[state];
+    button.disabled=!canRequest||inFlight||granted;
+  }
+  try{
+    storage=navigator.storage;
+    canRequest=typeof storage?.persist==="function";
+    if(!canRequest){show("unsupported");return;}
+  }catch{show("error");return;}
+  button.addEventListener("click",async()=>{
+    if(!canRequest||inFlight||granted)return;
+    const current=++attempt;
+    inFlight=true;
+    show("requesting");
+    let result;
+    try{
+      const accepted=await storage.persist();
+      granted=accepted===true;
+      result=granted?"granted":"declined";
+    }catch{result="error";}
+    finally{inFlight=false;}
+    if(current===attempt)show(result);
+  });
+  if(typeof storage.persisted!=="function"){show("status-unavailable");return;}
+  const startup=attempt;
+  show("checking");
+  (async()=>{
+    try{
+      const protectedNow=await storage.persisted();
+      if(startup!==attempt)return;
+      granted=protectedNow===true;
+      show(granted?"granted":"not-protected");
+    }catch{if(startup===attempt)show("error");}
   })();
 })();
 

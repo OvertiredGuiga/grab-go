@@ -1,4 +1,4 @@
-# Grab Go
+# Grabby Go
 
 **English** · [Português (Brasil)](README.pt-BR.md)
 
@@ -6,9 +6,11 @@ An offline prototype for collecting and reviewing pedestrian observations. The f
 
 ## Try it
 
-**[Open Grab Go](https://overtiredguiga.github.io/grab-go/)** · [Downloadable files and sample QR codes](https://github.com/OvertiredGuiga/grab-go/releases/tag/v0.1.0)
+**[Open Grabby Go](https://overtiredguiga.github.io/grab-go/)** · [Downloadable files and sample QR codes](https://github.com/OvertiredGuiga/grab-go/releases)
 
 Open the HTTPS page once with internet on both devices. Wait for **Ready offline on this browser**. Then reopen without internet in the same browser. If you add the app to the home screen, open that shortcut while still online and wait for the same confirmation there. No terminal, Python or app-store installation is required. The phone shows the QR; only the receiving laptop needs camera permission. The camera-less synthetic demo is available in the coordinator view.
+
+After preparing offline use, select **Keep available offline** if you want to ask the browser for protection against automatic cleanup. The browser decides whether to grant it. This is optional and separate from **Ready offline on this browser**.
 
 On the phone, use **Synthetic test batch → Load sample on sender → Start QR sequence**. On the laptop, use **Coordinator laptop → Start camera**. The coordinator’s **Load synthetic demo** reproduces the sequence without a physical camera. The manual fallback uses the individual batch JSON files in `fixtures/`.
 
@@ -25,6 +27,6 @@ The same-machine demo and image/file import are useful test paths. Neither prove
 
 ## Local storage and licensing
 
-The browser profile may retain draft records, accepted batches, and decoded parts of unfinished batches in local storage. Use a separate profile or clear this app's site data after a demo. Camera images are not uploaded or saved by the app.
+The browser can retain draft records, accepted batches, and decoded parts of unfinished batches. Optional protection does not upload or back up data and does not prevent manual clearing of site data. Save exported JSON batches for recovery; CSV is for reporting. Camera images are not uploaded or saved by the app.
 
 The original project code does not yet have a stated reuse license. The bundled libraries retain their own licenses and notices; see [Third-party notices](vendor/THIRD_PARTY_NOTICES.md).

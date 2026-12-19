@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Grab Go",
-  "short_name": "Grab Go",
+  "name": "Grabby Go",
+  "short_name": "Grabby Go",
   "description": "Offline optical QR exchange for fictitious public route evidence.",
   "start_url": "./",
   "scope": "./",

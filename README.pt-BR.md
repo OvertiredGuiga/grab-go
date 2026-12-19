@@ -1,4 +1,4 @@
-# Grab Go
+# Grabby Go
 
 [English](README.md) · **Português (Brasil)**
 
@@ -6,9 +6,11 @@ Protótipo offline de coleta e revisão de observações de pedestres. O percurs
 
 ## Como testar
 
-**[Abrir o Grab Go](https://overtiredguiga.github.io/grab-go/)** · [Downloads e QRs de teste](https://github.com/OvertiredGuiga/grab-go/releases/tag/v0.1.0)
+**[Abrir o Grabby Go](https://overtiredguiga.github.io/grab-go/)** · [Downloads e QRs de teste](https://github.com/OvertiredGuiga/grab-go/releases)
 
 Abra a página HTTPS uma vez com internet em cada aparelho e aguarde **Pronto para uso offline neste navegador**. Depois, reabra sem internet no mesmo navegador. Se adicionar à tela de início, abra o atalho ainda com internet e aguarde a mesma confirmação ali. Não precisa de terminal, Python nem loja de aplicativos. O celular mostra os QRs; só o notebook receptor pede acesso à câmera. A demonstração fictícia sem câmera fica na tela da coordenação.
+
+Depois de preparar o modo offline, você pode tocar em **Manter disponível offline** para pedir proteção contra limpeza automática. O navegador decide se concede. Essa proteção é opcional e não é o mesmo que o aviso **Pronto para uso offline neste navegador**.
 
 No celular, use **Lote fictício de teste → Carregar exemplo no emissor → Iniciar sequência de QR**. No notebook, abra **Notebook da coordenação → Iniciar câmera**. O botão **Carregar demonstração fictícia** reproduz a sequência sem câmera física. A alternativa manual usa os lotes JSON individuais em `fixtures/`.
 
@@ -25,6 +27,6 @@ O [Decimen](https://github.com/bashalarmistalt/decimen-optical-transfer) já tra
 
 ## Armazenamento local e licenças
 
-O perfil do navegador pode guardar rascunhos, lotes recebidos e partes decodificadas de lotes pendentes. Use um perfil separado ou limpe os dados locais do aplicativo após a demonstração. O app não envia nem salva imagens da câmera.
+O navegador pode guardar rascunhos, lotes recebidos e partes de lotes pendentes. A proteção opcional não envia nada, não faz backup e não impede uma limpeza manual dos dados do site. Para recuperar lotes, guarde os JSONs exportados; o CSV é para consulta. O app não envia nem salva imagens da câmera.
 
 O código original do projeto ainda não tem uma licença de reutilização declarada. As bibliotecas incluídas mantêm suas licenças e atribuições; veja os [avisos de terceiros](vendor/THIRD_PARTY_NOTICES.md).
